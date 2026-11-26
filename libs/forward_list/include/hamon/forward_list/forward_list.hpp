@@ -22,6 +22,7 @@
 #include <hamon/container/detail/cpp17_emplace_constructible.hpp>
 #include <hamon/container/detail/cpp17_move_insertable.hpp>
 #include <hamon/container/detail/iter_value_type.hpp>
+#include <hamon/detail/assert.hpp>
 #include <hamon/functional/equal_to.hpp>
 #include <hamon/functional/less.hpp>
 #include <hamon/initializer_list.hpp>
@@ -618,6 +619,7 @@ public:
 	{
 		// [forward.list.ops]/6
 		HAMON_ASSERT(hamon::detail::equals_allocator(m_allocator, x.m_allocator));
+		(void)x;
 		// TODO
 		// * position が before_begin() または [begin(), end()) の間接参照可能なイテレータであること
 		// * i に続くイテレータが x 内の間接参照可能なイテレータであること
@@ -640,6 +642,7 @@ public:
 	{
 		// [forward.list.ops]/10
 		HAMON_ASSERT(hamon::detail::equals_allocator(m_allocator, x.m_allocator));
+		(void)x;
 		// TODO
 		// * position が before_begin() または [begin(), end()) の間接参照可能なイテレータであること
 		// * (first, last) が x の有効な範囲で、全てのイテレータが間接参照可能であること
