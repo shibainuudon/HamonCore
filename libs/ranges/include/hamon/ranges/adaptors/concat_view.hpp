@@ -360,6 +360,7 @@ private:
 		static HAMON_CXX14_CONSTEXPR auto invoke_with_runtime_index_impl(F&& f, hamon::size_t i, hamon::detail::overload_priority<0>)
 		{
 			HAMON_ASSERT(I == i);
+			(void)i;
 			return f.template operator()<I>();
 		}
 
