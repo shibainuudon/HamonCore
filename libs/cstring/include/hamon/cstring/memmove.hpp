@@ -74,7 +74,10 @@ T* memmove(T* s1, U const* s2, hamon::size_t n) HAMON_NOEXCEPT
 {
 	if (!hamon::is_constant_evaluated())
 	{
+HAMON_WARNING_PUSH()
+HAMON_WARNING_DISABLE_GCC("-Wnonnull")	// gccでリリースビルドの時に警告が出る場合がある
 		return static_cast<T*>(std::memmove(s1, s2, n));
+HAMON_WARNING_POP()
 	}
 
 	return hamon::detail::memmove_impl(s1, s2, n, hamon::detail::overload_priority<1>{});
