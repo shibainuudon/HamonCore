@@ -23,6 +23,7 @@ add_sublibraries(${TARGET_NAME} ${CMAKE_CURRENT_SOURCE_DIR}/..
 		ios
 		istream
 		memory
+		streambuf
 		string
 		string_view
 		type_traits

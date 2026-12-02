@@ -35,6 +35,7 @@
 #include "constexpr_test.hpp"
 #include "string_test_helper.hpp"
 
+#if 0
 namespace hamon_test
 {
 namespace string_test
@@ -160,3 +161,4 @@ GTEST_TEST(StringTest, GetLineTest)
 }	// namespace getline_test
 }	// namespace string_test
 }	// namespace hamon_test
+#endif

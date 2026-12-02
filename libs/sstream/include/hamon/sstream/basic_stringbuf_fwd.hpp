@@ -9,19 +9,23 @@
 
 #include <hamon/memory/allocator_fwd.hpp>
 #include <hamon/string/char_traits_fwd.hpp>
-#include <sstream>
 
+#if 0	// TODO
+#include <sstream>
+namespace hamon
+{
+using std::basic_stringbuf;
+}	// namespace hamon
+
+#else
 namespace hamon
 {
 
-using std::basic_stringbuf;
-
-#if 0	// TODO
 // [stringbuf], class template basic_stringbuf
 template <typename charT, typename traits = char_traits<charT>, typename Allocator = allocator<charT>>
 class basic_stringbuf;
-#endif
 
 }	// namespace hamon
+#endif
 
 #endif // HAMON_SSTREAM_BASIC_STRINGBUF_FWD_HPP
