@@ -53,6 +53,8 @@ HAMON_CXX20_CONSTEXPR bool test()
 		VERIFY(keys1                   == key_cont);
 		VERIFY(keys1.get_allocator()   == key_alloc);
 	}
+HAMON_WARNING_PUSH()
+HAMON_WARNING_DISABLE_GCC("-Wfree-nonheap-object")	// gccでリリースビルドの時に警告が出る場合がある
 	{
 		using Key = char;
 		using Compare = TestLess<Key>;
@@ -82,6 +84,7 @@ HAMON_CXX20_CONSTEXPR bool test()
 		VERIFY(keys1                   == key_cont);
 		VERIFY(keys1.get_allocator()   == key_alloc);
 	}
+HAMON_WARNING_POP()
 	{
 		using Key = float;
 		using Compare = TestLess<Key>;
