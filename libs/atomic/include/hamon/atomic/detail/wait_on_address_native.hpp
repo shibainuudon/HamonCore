@@ -8,6 +8,7 @@
 #define HAMON_ATOMIC_DETAIL_WAIT_ON_ADDRESS_NATIVE_HPP
 
 #include <hamon/bit/bit_cast.hpp>
+#include <hamon/limits.hpp>
 #include <hamon/memory/addressof.hpp>
 #include <hamon/type_traits/bool_constant.hpp>
 #include <hamon/type_traits/make_uint_n.hpp>
