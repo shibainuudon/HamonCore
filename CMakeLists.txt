@@ -54,6 +54,7 @@ set(SUBDIRECTORIES
 	iterator
 	limits
 	list
+	locale
 	map
 	memory
 	memory_resource
