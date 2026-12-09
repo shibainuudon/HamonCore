@@ -736,7 +736,7 @@
 #if (_MSC_FULL_VER >= 192930158)
 #endif
 
-// Visual Studio 2019 Version 16.11.(45-63)
+// Visual Studio 2019 Version 16.11.(45-64)
 #if (_MSC_FULL_VER >= 192930159)
 #endif
 
@@ -1339,7 +1339,7 @@
 #if (_MSC_FULL_VER >= 194435229)
 #endif
 
-// Visual Studio 2022 Version 17.14.45
+// Visual Studio 2022 Version 17.14.(45-46)
 #if (_MSC_FULL_VER >= 194435230)
 #endif
 
@@ -1496,6 +1496,10 @@
 
 // Visual Studio 2026 Version: 18.12.(0-1)
 #if (_MSC_FULL_VER >= 195237029)
+#endif
+
+// Visual Studio 2026 Version: 18.13.0
+#if (_MSC_FULL_VER >= 195237032)
 #endif
 
 #define HAMON_NO_COMPLETE_VALUE_INITIALIZATION
