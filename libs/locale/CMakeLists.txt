@@ -20,6 +20,8 @@ include(AddSubLibrary)
 add_sublibraries(${TARGET_NAME} ${CMAKE_CURRENT_SOURCE_DIR}/..
 	INTERFACE
 		cstddef
+		memory
+		stdexcept
 		string)
 
 option(HAMON_BUILD_TESTING "Build tests" ON)

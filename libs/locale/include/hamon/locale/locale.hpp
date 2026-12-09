@@ -8,6 +8,8 @@
 #define HAMON_LOCALE_LOCALE_HPP
 
 #include <hamon/cstddef/size_t.hpp>
+#include <hamon/memory/shared_ptr.hpp>
+#include <hamon/stdexcept/runtime_error.hpp>
 #include <hamon/string.hpp>
 
 namespace hamon
@@ -38,14 +40,14 @@ public:
 		all = collate | ctype | monetary | numeric | time | messages;
 
 	// [locale.cons], construct/copy/destroy
-	constexpr locale() noexcept {}
+	constexpr locale() noexcept;
 
-	locale(locale const& other) noexcept;
+	constexpr locale(locale const& other) noexcept;
 
-	explicit
+	constexpr explicit
 	locale(char const* std_name);
 
-	explicit
+	constexpr explicit
 	locale(hamon::string const& std_name);
 
 	locale(locale const& other, char const* std_name, category);
@@ -57,21 +59,21 @@ public:
 
 	locale(locale const& other, locale const& one, category);
 
-	//~locale();                  // not virtual
+	constexpr ~locale();                  // not virtual
 
-	locale const& operator=(locale const& other) noexcept;
+	constexpr locale const& operator=(locale const& other) noexcept;
 
 	// [locale.members], locale operations
 	template <typename Facet>
 	locale combine(locale const& other) const;
 
-	HAMON_CXX20_CONSTEXPR hamon::string name() const { return "C"; }
+	HAMON_CXX20_CONSTEXPR hamon::string name() const;
 
 #if 0	// TODO
 	text_encoding encoding() const;
 #endif
 
-	bool operator==(locale const& other) const;
+	constexpr bool operator==(locale const& other) const;
 
 	template <typename charT, typename traits, typename Allocator>
 	bool operator()(
@@ -80,7 +82,12 @@ public:
 
 	// [locale.statics], global locale objects
 	static locale global(locale const&);
-	static locale const& classic();
+	static constexpr locale const& classic();
+
+private:
+	struct impl;
+
+	hamon::shared_ptr<impl>	m_pimpl;
 };
 
 // 28.3.3.1.2.2 Class locale​::​facet[locale.facet]
@@ -101,6 +108,73 @@ public:
 	void operator=(id const&) = delete;
 	id(id const&) = delete;
 };
+
+struct locale::impl
+{
+	constexpr impl()
+		: m_name("C")
+	{}
+
+	constexpr ~impl()
+	{}
+
+	hamon::string m_name;
+};
+
+inline constexpr
+locale::locale() noexcept
+	: m_pimpl(new impl())	// 
+{}
+
+inline constexpr
+locale::locale(locale const& other) noexcept
+	: m_pimpl(other.m_pimpl)
+{}
+
+#if 0
+inline constexpr
+locale::locale(char const* std_name)
+	// [locale.cons]/2, 3
+	: m_pimpl(std_name ? new impl(std_name) : (hamon::detail::throw_runtime_error("locale constructed with null"), nullptr))
+{}
+
+inline constexpr
+locale::locale(hamon::string const& std_name)
+	// [locale.cons]/5
+	: locale(std_name.c_str())
+{}
+#endif
+
+inline constexpr
+locale::~locale()
+{}
+
+inline constexpr
+locale const& locale::operator=(locale const& other) noexcept
+{
+	m_pimpl = other.m_pimpl;
+	return *this;
+}
+
+inline constexpr
+hamon::string locale::name() const
+{
+	return m_pimpl->m_name;
+}
+
+inline constexpr
+bool locale::operator==(locale const& other) const
+{
+	// [locale.operators]/1
+	return (m_pimpl == other.m_pimpl) || (this->name() != "*" && this->name() == other.name());
+}
+
+//inline constexpr
+//locale const& locale::classic()
+//{
+//	static locale instance("C");
+//	return instance;
+//}
 
 }	// namespace hamon
 

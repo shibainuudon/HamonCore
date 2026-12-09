@@ -2,9 +2,12 @@
  *	@file	unit_test_locale_locale_ctor_default.cpp
  *
  *	@brief	デフォルトコンストラクタのテスト
+ *
+ *	locale() noexcept;
  */
 
 #include <hamon/locale/locale.hpp>
+#include <hamon/type_traits.hpp>
 #include <gtest/gtest.h>
 #include "constexpr_test.hpp"
 
@@ -13,6 +16,11 @@ namespace hamon_locale_test
 
 namespace ctor_default_test
 {
+
+static_assert( hamon::is_default_constructible_v<hamon::locale>, "");
+static_assert( hamon::is_nothrow_default_constructible_v<hamon::locale>, "");
+static_assert(!hamon::is_trivially_default_constructible_v<hamon::locale>, "");
+static_assert( hamon::is_implicitly_default_constructible_v<hamon::locale>, "");
 
 #define VERIFY(...)	if (!(__VA_ARGS__)) { return false; }
 
