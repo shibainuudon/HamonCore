@@ -440,7 +440,7 @@ public:
 	HAMON_CXX14_CONSTEXPR void swap(shared_ptr& r) noexcept
 	{
 		// [util.smartptr.shared.mod]/1
-		using std::swap;
+		using hamon::swap;
 		swap(m_ptr, r.m_ptr);
 		swap(m_ref_count, r.m_ref_count);
 	}

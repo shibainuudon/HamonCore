@@ -300,7 +300,7 @@ public:
 	swap(unique_ptr& u) HAMON_NOEXCEPT
 	{
 		// [unique.ptr.single.modifiers]/7
-		using std::swap;
+		using hamon::swap;
 		swap(m_ptr, u.m_ptr);
 		swap(m_deleter, u.m_deleter);
 	}
@@ -593,7 +593,7 @@ public:
 	swap(unique_ptr& u) HAMON_NOEXCEPT
 	{
 		// [unique.ptr.single.modifiers]/7
-		using std::swap;
+		using hamon::swap;
 		swap(m_ptr, u.m_ptr);
 		swap(m_deleter, u.m_deleter);
 	}
