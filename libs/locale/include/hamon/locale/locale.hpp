@@ -40,14 +40,16 @@ public:
 		all = collate | ctype | monetary | numeric | time | messages;
 
 	// [locale.cons], construct/copy/destroy
-	constexpr locale() noexcept;
+	HAMON_CXX20_CONSTEXPR
+	locale() noexcept;
 
-	constexpr locale(locale const& other) noexcept;
+	HAMON_CXX20_CONSTEXPR
+	locale(locale const& other) noexcept;
 
-	constexpr explicit
+	HAMON_CXX20_CONSTEXPR explicit
 	locale(char const* std_name);
 
-	constexpr explicit
+	HAMON_CXX20_CONSTEXPR explicit
 	locale(hamon::string const& std_name);
 
 	locale(locale const& other, char const* std_name, category);
@@ -59,21 +61,25 @@ public:
 
 	locale(locale const& other, locale const& one, category);
 
-	constexpr ~locale();                  // not virtual
+	HAMON_CXX20_CONSTEXPR
+	~locale();                  // not virtual
 
-	constexpr locale const& operator=(locale const& other) noexcept;
+	HAMON_CXX20_CONSTEXPR locale const&
+	operator=(locale const& other) noexcept;
 
 	// [locale.members], locale operations
 	template <typename Facet>
 	locale combine(locale const& other) const;
 
-	HAMON_CXX20_CONSTEXPR hamon::string name() const;
+	HAMON_CXX20_CONSTEXPR hamon::string
+	name() const;
 
 #if 0	// TODO
 	text_encoding encoding() const;
 #endif
 
-	constexpr bool operator==(locale const& other) const;
+	HAMON_CXX20_CONSTEXPR bool
+	operator==(locale const& other) const;
 
 	template <typename charT, typename traits, typename Allocator>
 	bool operator()(
@@ -81,8 +87,11 @@ public:
 		hamon::basic_string<charT, traits, Allocator> const& s2) const;
 
 	// [locale.statics], global locale objects
+#if 0
+	// constexpr化するため、global関数は提供しない
 	static locale global(locale const&);
-	static constexpr locale const& classic();
+#endif
+	static locale const& classic();
 
 private:
 	struct impl;
@@ -111,70 +120,80 @@ public:
 
 struct locale::impl
 {
-	constexpr impl()
-		: m_name("C")
-	{}
+	HAMON_CXX20_CONSTEXPR
+	impl(char const* name)
+	{
+		if (name == nullptr)
+		{
+			hamon::detail::throw_runtime_error("locale constructed with null");
+		}
 
-	constexpr ~impl()
-	{}
+		if (!(name[0] == 'C' && name[1] == '\0'))
+		{
+			hamon::detail::throw_runtime_error("locale constructed with other than \"C\"");
+		}
+
+		m_name = name;
+	}
+
+	//constexpr ~impl()
+	//{}
 
 	hamon::string m_name;
 };
 
-inline constexpr
+inline HAMON_CXX20_CONSTEXPR
 locale::locale() noexcept
-	: m_pimpl(new impl())	// 
+	: m_pimpl(new impl("C"))	// 標準ではグローバルロケールのコピーだが、"C"ロケールを構築するように変更
 {}
 
-inline constexpr
+inline HAMON_CXX20_CONSTEXPR
 locale::locale(locale const& other) noexcept
 	: m_pimpl(other.m_pimpl)
 {}
 
-#if 0
-inline constexpr
+inline HAMON_CXX20_CONSTEXPR
 locale::locale(char const* std_name)
 	// [locale.cons]/2, 3
-	: m_pimpl(std_name ? new impl(std_name) : (hamon::detail::throw_runtime_error("locale constructed with null"), nullptr))
+	: m_pimpl(new impl(std_name))
 {}
 
-inline constexpr
+inline HAMON_CXX20_CONSTEXPR
 locale::locale(hamon::string const& std_name)
 	// [locale.cons]/5
 	: locale(std_name.c_str())
 {}
-#endif
 
-inline constexpr
+inline HAMON_CXX20_CONSTEXPR
 locale::~locale()
 {}
 
-inline constexpr
+inline HAMON_CXX20_CONSTEXPR
 locale const& locale::operator=(locale const& other) noexcept
 {
 	m_pimpl = other.m_pimpl;
 	return *this;
 }
 
-inline constexpr
+inline HAMON_CXX20_CONSTEXPR
 hamon::string locale::name() const
 {
 	return m_pimpl->m_name;
 }
 
-inline constexpr
+inline HAMON_CXX20_CONSTEXPR
 bool locale::operator==(locale const& other) const
 {
 	// [locale.operators]/1
 	return (m_pimpl == other.m_pimpl) || (this->name() != "*" && this->name() == other.name());
 }
 
-//inline constexpr
-//locale const& locale::classic()
-//{
-//	static locale instance("C");
-//	return instance;
-//}
+inline
+locale const& locale::classic()
+{
+	static const locale instance;
+	return instance;
+}
 
 }	// namespace hamon
 
