@@ -40,7 +40,7 @@ GTEST_TEST(LocaleTest, CtorStringTest)
 	HAMON_CXX20_CONSTEXPR_EXPECT_TRUE(test());
 
 #if !defined(HAMON_NO_EXCEPTIONS)
-	EXPECT_THROW((void)hamon::locale(hamon::string("")), hamon::runtime_error);
+	EXPECT_THROW((void)hamon::locale(hamon::string("")),        hamon::runtime_error);
 	EXPECT_THROW((void)hamon::locale(hamon::string("unknown")), hamon::runtime_error);
 #endif
 }

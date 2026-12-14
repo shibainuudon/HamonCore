@@ -1,0 +1,54 @@
+﻿/**
+ *	@file	unit_test_locale_locale_ctor_locale_string_category.cpp
+ *
+ *	@brief	locale, string, category を引数に取るコンストラクタのテスト
+ *
+ *	locale(const locale& other, const string& std_name, category);
+ */
+
+#include <hamon/locale/locale.hpp>
+#include <hamon/string.hpp>
+#include <hamon/type_traits.hpp>
+#include <gtest/gtest.h>
+#include "constexpr_test.hpp"
+
+namespace hamon_locale_test
+{
+
+namespace ctor_locale_string_category_test
+{
+
+static_assert( hamon::is_constructible_v<hamon::locale, const hamon::locale&, const hamon::string&, hamon::locale::category>, "");
+static_assert(!hamon::is_nothrow_constructible_v<hamon::locale, const hamon::locale&, const hamon::string&, hamon::locale::category>, "");
+static_assert(!hamon::is_trivially_constructible_v<hamon::locale, const hamon::locale&, const hamon::string&, hamon::locale::category>, "");
+static_assert( hamon::is_implicitly_constructible_v<hamon::locale, const hamon::locale&, const hamon::string&, hamon::locale::category>, "");
+
+#define VERIFY(...)	if (!(__VA_ARGS__)) { return false; }
+
+inline HAMON_CXX20_CONSTEXPR bool test()
+{
+	hamon::string const name("C");
+	hamon::locale loc;
+	hamon::locale loc2(loc, name, hamon::locale::ctype);
+	VERIFY(loc2.name() == "C");
+	return true;
+}
+
+#undef VERIFY
+
+GTEST_TEST(LocaleTest, CtorLocaleStringCategoryTest)
+{
+	HAMON_CXX20_CONSTEXPR_EXPECT_TRUE(test());
+
+#if !defined(HAMON_NO_EXCEPTIONS)
+	{
+		hamon::locale loc;
+		EXPECT_THROW((void)hamon::locale(loc, hamon::string(""),        hamon::locale::time),     hamon::runtime_error);
+		EXPECT_THROW((void)hamon::locale(loc, hamon::string("unknown"), hamon::locale::numeric),  hamon::runtime_error);
+	}
+#endif
+}
+
+}	// namespace ctor_locale_string_category_test
+
+}	// namespace hamon_locale_test
