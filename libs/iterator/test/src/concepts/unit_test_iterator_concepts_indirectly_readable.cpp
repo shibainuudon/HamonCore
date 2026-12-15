@@ -8,6 +8,7 @@
 #include <hamon/iterator/istream_iterator.hpp>
 #include <hamon/iterator/ostream_iterator.hpp>
 #include <hamon/iterator/istreambuf_iterator.hpp>
+#include <hamon/iterator/ostreambuf_iterator.hpp>
 #include <hamon/memory.hpp>
 #include <hamon/vector.hpp>
 #include <hamon/config.hpp>
@@ -57,7 +58,7 @@ HAMON_INDIRECTLY_READABLE_TEST(true,  hamon::vector<int>::const_iterator);
 HAMON_INDIRECTLY_READABLE_TEST(true,  hamon::istream_iterator<int>);
 HAMON_INDIRECTLY_READABLE_TEST(false, hamon::ostream_iterator<int>);
 HAMON_INDIRECTLY_READABLE_TEST(true,  hamon::istreambuf_iterator<int>);
-//HAMON_INDIRECTLY_READABLE_TEST(false, std::ostreambuf_iterator<int>);
+HAMON_INDIRECTLY_READABLE_TEST(false, hamon::ostreambuf_iterator<int>);
 
 HAMON_INDIRECTLY_READABLE_TEST(false, int[]);
 HAMON_INDIRECTLY_READABLE_TEST(false, int[2]);

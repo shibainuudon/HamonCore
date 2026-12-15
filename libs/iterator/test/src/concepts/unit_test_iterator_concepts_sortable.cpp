@@ -6,16 +6,16 @@
 
 #include <hamon/iterator/concepts/sortable.hpp>
 #include <hamon/iterator/istreambuf_iterator.hpp>
+#include <hamon/iterator/ostreambuf_iterator.hpp>
 #include <hamon/array.hpp>
 #include <hamon/deque.hpp>
 #include <hamon/forward_list.hpp>
 #include <hamon/list.hpp>
 #include <hamon/memory.hpp>
-//#include <hamon/string_view.hpp>
 #include <hamon/string.hpp>
+#include <hamon/string_view.hpp>
 #include <hamon/vector.hpp>
 #include <hamon/config.hpp>
-#include <iterator>	// ostreambuf_iterator
 
 #define HAMON_SORTABLE_TEST(B, ...)	\
 	static_assert(B == hamon::sortable<__VA_ARGS__>, "")
@@ -72,12 +72,12 @@ HAMON_SORTABLE_TEST(true,  hamon::list<int>::iterator);
 HAMON_SORTABLE_TEST(false, hamon::list<int>::const_iterator);
 HAMON_SORTABLE_TEST(true,  hamon::string::iterator);
 HAMON_SORTABLE_TEST(false, hamon::string::const_iterator);
-//HAMON_SORTABLE_TEST(false, hamon::string_view::iterator);
-//HAMON_SORTABLE_TEST(false, hamon::string_view::const_iterator);
+HAMON_SORTABLE_TEST(false, hamon::string_view::iterator);
+HAMON_SORTABLE_TEST(false, hamon::string_view::const_iterator);
 HAMON_SORTABLE_TEST(true,  hamon::vector<int>::iterator);
 HAMON_SORTABLE_TEST(false, hamon::vector<int>::const_iterator);
 HAMON_SORTABLE_TEST(false, hamon::istreambuf_iterator<char>);
-HAMON_SORTABLE_TEST(false, std::ostreambuf_iterator<char>);
+HAMON_SORTABLE_TEST(false, hamon::ostreambuf_iterator<char>);
 HAMON_SORTABLE_TEST(false, hamon::shared_ptr<int>);
 HAMON_SORTABLE_TEST(false, hamon::unique_ptr<int>);
 

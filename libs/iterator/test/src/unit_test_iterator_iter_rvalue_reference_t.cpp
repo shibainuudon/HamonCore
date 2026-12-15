@@ -6,9 +6,9 @@
 
 #include <hamon/iterator/iter_rvalue_reference_t.hpp>
 #include <hamon/iterator/istreambuf_iterator.hpp>
+#include <hamon/iterator/ostreambuf_iterator.hpp>
 #include <hamon/type_traits/is_same.hpp>
 #include <hamon/vector.hpp>
-//#include <iterator>	// ostreambuf_iterator
 
 namespace hamon_iterator_test
 {
@@ -42,7 +42,7 @@ static_assert(hamon::is_same<hamon::iter_rvalue_reference_t<vec_iterator const  
 static_assert(hamon::is_same<hamon::iter_rvalue_reference_t<vec_const_iterator      >, T const&&>::value, "");
 static_assert(hamon::is_same<hamon::iter_rvalue_reference_t<vec_const_iterator const>, T const&&>::value, "");
 static_assert(hamon::is_same<hamon::iter_rvalue_reference_t<hamon::istreambuf_iterator<T>>, T>::value, "");
-//static_assert(hamon::is_same<hamon::iter_rvalue_reference_t<std::ostreambuf_iterator<T>>, std::ostreambuf_iterator<T>&&>::value, "");
+static_assert(hamon::is_same<hamon::iter_rvalue_reference_t<hamon::ostreambuf_iterator<T>>, hamon::ostreambuf_iterator<T>&&>::value, "");
 
 }	// namespace iter_rvalue_reference_t_test
 

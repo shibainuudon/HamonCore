@@ -56,7 +56,7 @@
 #include <hamon/iterator/move_iterator.hpp>
 #include <hamon/iterator/move_sentinel.hpp>
 #include <hamon/iterator/next.hpp>
-//#include <hamon/iterator/ostreambuf_iterator.hpp>
+#include <hamon/iterator/ostreambuf_iterator.hpp>
 #include <hamon/iterator/ostream_iterator.hpp>
 #include <hamon/iterator/output_iterator_tag.hpp>
 #include <hamon/iterator/prev.hpp>
