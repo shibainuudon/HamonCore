@@ -5,10 +5,11 @@
  */
 
 #include <hamon/iterator/concepts/indirectly_readable.hpp>
+#include <hamon/iterator/istream_iterator.hpp>
 #include <hamon/memory.hpp>
 #include <hamon/vector.hpp>
 #include <hamon/config.hpp>
-#include <iterator>	// istream_iterator, ostream_iterator
+#include <iterator>	// ostream_iterator
 #include "iterator_test.hpp"
 
 #define HAMON_INDIRECTLY_READABLE_TEST(B, ...)	\
@@ -52,7 +53,7 @@ HAMON_INDIRECTLY_READABLE_TEST(true,  hamon::shared_ptr<int>);
 HAMON_INDIRECTLY_READABLE_TEST(false, hamon::vector<int>);
 HAMON_INDIRECTLY_READABLE_TEST(true,  hamon::vector<int>::iterator);
 HAMON_INDIRECTLY_READABLE_TEST(true,  hamon::vector<int>::const_iterator);
-HAMON_INDIRECTLY_READABLE_TEST(true,  std::istream_iterator<int>);
+HAMON_INDIRECTLY_READABLE_TEST(true,  hamon::istream_iterator<int>);
 HAMON_INDIRECTLY_READABLE_TEST(false, std::ostream_iterator<int>);
 //HAMON_INDIRECTLY_READABLE_TEST(true,  std::istreambuf_iterator<int>);
 //HAMON_INDIRECTLY_READABLE_TEST(false, std::ostreambuf_iterator<int>);

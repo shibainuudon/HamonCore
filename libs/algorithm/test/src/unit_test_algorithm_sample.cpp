@@ -10,12 +10,12 @@
 #include <hamon/iterator/end.hpp>
 #include <hamon/iterator/next.hpp>
 #include <hamon/iterator/back_inserter.hpp>
+#include <hamon/iterator/istream_iterator.hpp>
 #include <hamon/forward_list.hpp>
 #include <hamon/list.hpp>
 #include <hamon/sstream/stringstream.hpp>
 #include <hamon/vector.hpp>
 #include <gtest/gtest.h>
-#include <iterator>	// istream_iterator
 
 namespace hamon_algorithm_test
 {
@@ -71,8 +71,8 @@ GTEST_TEST(AlgorithmTest, SampleTest)
 	}
 	{
 		hamon::stringstream ss("0 1 2 3 4 5 6 7 8 9");
-		std::istream_iterator<int> ii_first(ss);
-		std::istream_iterator<int> ii_last;
+		hamon::istream_iterator<int> ii_first(ss);
+		hamon::istream_iterator<int> ii_last;
 		int out[4] {};
 		auto i = hamon::sample(
 			ii_first, ii_last,

@@ -26,8 +26,10 @@ add_sublibraries(${TARGET_NAME} ${CMAKE_CURRENT_SOURCE_DIR}/..
 		cstddef
 		detail
 		initializer_list
+		istream
 		memory
 		ranges
+		string
 		type_traits
 		utility
 		variant)

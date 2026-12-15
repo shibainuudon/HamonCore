@@ -6,10 +6,11 @@
 
 #include <hamon/iterator/concepts/sized_sentinel_for.hpp>
 #include <hamon/iterator/concepts/disable_sized_sentinel_for.hpp>
+#include <hamon/iterator/istream_iterator.hpp>
 #include <hamon/memory.hpp>
 #include <hamon/vector.hpp>
 #include <hamon/config.hpp>
-#include <iterator>	// istream_iterator, ostream_iterator
+#include <iterator>	// ostream_iterator
 
 #define HAMON_SIZED_SENTINEL_FOR_TEST(B, ...)	\
 	static_assert(B == hamon::sized_sentinel_for<__VA_ARGS__>, "")
@@ -33,8 +34,8 @@ HAMON_SIZED_SENTINEL_FOR_TEST(false, int*,                               hamon::
 HAMON_SIZED_SENTINEL_FOR_TEST(true,  hamon::vector<int>::iterator,       hamon::vector<int>::iterator);
 HAMON_SIZED_SENTINEL_FOR_TEST(false, int*,                               hamon::vector<int>::const_iterator);
 HAMON_SIZED_SENTINEL_FOR_TEST(true,  hamon::vector<int>::const_iterator, hamon::vector<int>::const_iterator);
-HAMON_SIZED_SENTINEL_FOR_TEST(false, int*,                               std::istream_iterator<int>);
-HAMON_SIZED_SENTINEL_FOR_TEST(false, std::istream_iterator<int>,         std::istream_iterator<int>);
+HAMON_SIZED_SENTINEL_FOR_TEST(false, int*,                               hamon::istream_iterator<int>);
+HAMON_SIZED_SENTINEL_FOR_TEST(false, hamon::istream_iterator<int>,       hamon::istream_iterator<int>);
 HAMON_SIZED_SENTINEL_FOR_TEST(false, int*,                               std::ostream_iterator<int>);
 HAMON_SIZED_SENTINEL_FOR_TEST(false, std::ostream_iterator<int>,         std::ostream_iterator<int>);
 

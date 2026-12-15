@@ -18,14 +18,18 @@ add_sublibraries(${TARGET_NAME} ${CMAKE_CURRENT_SOURCE_DIR}/../..
 	INTERFACE
 		array
 		concepts
+		cstddef
 		deque
 		forward_list
 		initializer_list
+		istream
 		list
 		map
 		memory
 		set
+		sstream
 		string
 		string_view
+		utility
 		vector
 		common_test)

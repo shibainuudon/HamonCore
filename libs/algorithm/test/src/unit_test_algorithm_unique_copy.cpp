@@ -9,12 +9,12 @@
 #include <hamon/iterator/end.hpp>
 #include <hamon/iterator/next.hpp>
 #include <hamon/iterator/back_inserter.hpp>
+#include <hamon/iterator/istream_iterator.hpp>
 #include <hamon/array.hpp>
 #include <hamon/list.hpp>
 #include <hamon/sstream/stringstream.hpp>
 #include <hamon/vector.hpp>
 #include <gtest/gtest.h>
-#include <iterator>	// istream_iterator
 #include "constexpr_test.hpp"
 
 namespace hamon_algorithm_test
@@ -152,8 +152,8 @@ GTEST_TEST(AlgorithmTest, UniqueCopyTest)
 	}
 	{
 		hamon::stringstream ss("1 1 1 2 2 3 33");
-		std::istream_iterator<int> ii_first(ss);
-		std::istream_iterator<int> ii_last;
+		hamon::istream_iterator<int> ii_first(ss);
+		hamon::istream_iterator<int> ii_last;
 		hamon::vector<int> b;
 		auto ret = hamon::unique_copy(ii_first, ii_last, hamon::back_inserter(b));
 		(void)ret;
