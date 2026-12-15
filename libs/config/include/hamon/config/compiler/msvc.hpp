@@ -736,7 +736,7 @@
 #if (_MSC_FULL_VER >= 192930158)
 #endif
 
-// Visual Studio 2019 Version 16.11.(45-64)
+// Visual Studio 2019 Version 16.11.(45-65)
 #if (_MSC_FULL_VER >= 192930159)
 #endif
 
@@ -1339,7 +1339,7 @@
 #if (_MSC_FULL_VER >= 194435229)
 #endif
 
-// Visual Studio 2022 Version 17.14.(45-46)
+// Visual Studio 2022 Version 17.14.(45-47)
 #if (_MSC_FULL_VER >= 194435230)
 #endif
 
@@ -1498,7 +1498,7 @@
 #if (_MSC_FULL_VER >= 195237029)
 #endif
 
-// Visual Studio 2026 Version: 18.13.0
+// Visual Studio 2026 Version: 18.13.(0-1)
 #if (_MSC_FULL_VER >= 195237032)
 #endif
 
