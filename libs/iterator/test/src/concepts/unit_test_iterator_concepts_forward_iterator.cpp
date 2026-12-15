@@ -5,6 +5,7 @@
  */
 
 #include <hamon/iterator/concepts/forward_iterator.hpp>
+#include <hamon/iterator/istreambuf_iterator.hpp>
 #include <hamon/array.hpp>
 #include <hamon/deque.hpp>
 #include <hamon/forward_list.hpp>
@@ -76,7 +77,7 @@ HAMON_FORWARD_ITERATOR_TEST(true,  hamon::string_view::iterator);
 HAMON_FORWARD_ITERATOR_TEST(true,  hamon::string_view::const_iterator);
 HAMON_FORWARD_ITERATOR_TEST(true,  hamon::vector<int>::iterator);
 HAMON_FORWARD_ITERATOR_TEST(true,  hamon::vector<A>::const_iterator);
-//HAMON_FORWARD_ITERATOR_TEST(false, std::istreambuf_iterator<char>);
+HAMON_FORWARD_ITERATOR_TEST(false, hamon::istreambuf_iterator<char>);
 //HAMON_FORWARD_ITERATOR_TEST(false, std::ostreambuf_iterator<char>);
 
 HAMON_FORWARD_ITERATOR_TEST(false, weakly_incrementable_wrapper<int>);

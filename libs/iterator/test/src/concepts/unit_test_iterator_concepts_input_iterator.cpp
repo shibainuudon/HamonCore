@@ -5,6 +5,7 @@
  */
 
 #include <hamon/iterator/concepts/input_iterator.hpp>
+#include <hamon/iterator/istreambuf_iterator.hpp>
 #include <hamon/array.hpp>
 #include <hamon/deque.hpp>
 #include <hamon/forward_list.hpp>
@@ -13,7 +14,7 @@
 #include <hamon/string.hpp>
 #include <hamon/vector.hpp>
 #include <hamon/config.hpp>
-//#include <iterator>	// istreambuf_iterator, ostreambuf_iterator
+//#include <iterator>	// ostreambuf_iterator
 #include "iterator_test.hpp"
 
 #define HAMON_INPUT_ITERATOR_TEST(B, ...)	\
@@ -86,7 +87,7 @@ HAMON_INPUT_ITERATOR_TEST(true,  hamon::string_view::iterator);
 HAMON_INPUT_ITERATOR_TEST(true,  hamon::string_view::const_iterator);
 HAMON_INPUT_ITERATOR_TEST(true,  hamon::vector<int>::iterator);
 HAMON_INPUT_ITERATOR_TEST(true,  hamon::vector<A>::const_iterator);
-//HAMON_INPUT_ITERATOR_TEST(true,  std::istreambuf_iterator<char>);
+HAMON_INPUT_ITERATOR_TEST(true,  hamon::istreambuf_iterator<char>);
 //HAMON_INPUT_ITERATOR_TEST(false, std::ostreambuf_iterator<char>);
 
 HAMON_INPUT_ITERATOR_TEST(false, weakly_incrementable_wrapper<int>);

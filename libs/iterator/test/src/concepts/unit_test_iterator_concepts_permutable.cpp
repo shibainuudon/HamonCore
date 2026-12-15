@@ -5,6 +5,7 @@
  */
 
 #include <hamon/iterator/concepts/permutable.hpp>
+#include <hamon/iterator/istreambuf_iterator.hpp>
 #include <hamon/array.hpp>
 #include <hamon/deque.hpp>
 #include <hamon/forward_list.hpp>
@@ -14,7 +15,7 @@
 #include <hamon/string.hpp>
 #include <hamon/vector.hpp>
 #include <hamon/config.hpp>
-#include <iterator>	// istreambuf_iterator, ostreambuf_iterator
+#include <iterator>	// ostreambuf_iterator
 
 #define HAMON_PERMUTABLE_TEST(B, ...)	\
 	static_assert(B == hamon::permutable<__VA_ARGS__>, "")
@@ -46,7 +47,7 @@ HAMON_PERMUTABLE_TEST(false, hamon::string::const_iterator);
 //HAMON_PERMUTABLE_TEST(false, hamon::string_view::const_iterator);
 HAMON_PERMUTABLE_TEST(true,  hamon::vector<int>::iterator);
 HAMON_PERMUTABLE_TEST(false, hamon::vector<int>::const_iterator);
-HAMON_PERMUTABLE_TEST(false, std::istreambuf_iterator<char>);
+HAMON_PERMUTABLE_TEST(false, hamon::istreambuf_iterator<char>);
 HAMON_PERMUTABLE_TEST(false, std::ostreambuf_iterator<char>);
 HAMON_PERMUTABLE_TEST(false, hamon::shared_ptr<int>);
 HAMON_PERMUTABLE_TEST(false, hamon::unique_ptr<int>);

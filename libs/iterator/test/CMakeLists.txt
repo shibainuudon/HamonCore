@@ -28,6 +28,7 @@ add_sublibraries(${TARGET_NAME} ${CMAKE_CURRENT_SOURCE_DIR}/../..
 		memory
 		set
 		sstream
+		streambuf
 		string
 		string_view
 		utility

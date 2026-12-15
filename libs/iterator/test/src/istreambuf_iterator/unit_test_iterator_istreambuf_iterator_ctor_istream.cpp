@@ -1,0 +1,86 @@
+﻿/**
+ *	@file	unit_test_iterator_istreambuf_iterator_ctor_istream.cpp
+ *
+ *	@brief	istream_type& を引数に取るコンストラクタのテスト
+ *
+ *	istreambuf_iterator(istream_type& s) noexcept;
+ */
+
+#include <hamon/iterator/istreambuf_iterator.hpp>
+#include <hamon/sstream/istringstream.hpp>
+#include <hamon/sstream/wistringstream.hpp>
+#include <hamon/type_traits/is_constructible.hpp>
+#include <hamon/type_traits/is_nothrow_constructible.hpp>
+#include <hamon/type_traits/is_trivially_constructible.hpp>
+#include <hamon/type_traits/is_implicitly_constructible.hpp>
+#include <gtest/gtest.h>
+#include "constexpr_test.hpp"
+
+namespace hamon_iterator_test {
+namespace istreambuf_iterator_test {
+namespace ctor_istream_test {
+
+#define VERIFY(...)	if (!(__VA_ARGS__)) { return false; }
+
+// TODO
+/*HAMON_CXX14_CONSTEXPR*/ bool test1()
+{
+	using Iterator = hamon::istreambuf_iterator<char>;
+	using Stream = hamon::istringstream;
+
+	static_assert( hamon::is_constructible_v<Iterator, Stream&>, "");
+	static_assert( hamon::is_nothrow_constructible_v<Iterator, Stream&>, "");
+	static_assert(!hamon::is_trivially_constructible_v<Iterator, Stream&>, "");
+	static_assert( hamon::is_implicitly_constructible_v<Iterator, Stream&>, "");
+
+	{
+		Stream str;
+		Iterator it(str);
+		VERIFY(it == Iterator());
+	}
+	{
+		Stream str("a");
+		Iterator it(str);
+		VERIFY(it != Iterator());
+	}
+
+	return true;
+}
+
+// TODO
+/*HAMON_CXX14_CONSTEXPR*/ bool test2()
+{
+	using Iterator = hamon::istreambuf_iterator<wchar_t>;
+	using Stream = hamon::wistringstream;
+
+	static_assert( hamon::is_constructible_v<Iterator, Stream&>, "");
+	static_assert( hamon::is_nothrow_constructible_v<Iterator, Stream&>, "");
+	static_assert(!hamon::is_trivially_constructible_v<Iterator, Stream&>, "");
+	static_assert( hamon::is_implicitly_constructible_v<Iterator, Stream&>, "");
+
+	{
+		Stream str;
+		Iterator it(str);
+		VERIFY(it == Iterator());
+	}
+	{
+		Stream str(L"a");
+		Iterator it(str);
+		VERIFY(it != Iterator());
+	}
+
+	return true;
+}
+
+#undef VERIFY
+
+GTEST_TEST(IStreambufIteratorTest, CtorIStreamTest)
+{
+	// TODO
+	/*HAMON_CXX14_CONSTEXPR_*/EXPECT_TRUE(test1());
+	/*HAMON_CXX14_CONSTEXPR_*/EXPECT_TRUE(test2());
+}
+
+}	// namespace ctor_istream_test
+}	// namespace istreambuf_iterator_test
+}	// namespace hamon_iterator_test
