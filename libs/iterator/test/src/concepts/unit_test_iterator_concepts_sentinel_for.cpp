@@ -6,10 +6,10 @@
 
 #include <hamon/iterator/concepts/sentinel_for.hpp>
 #include <hamon/iterator/istream_iterator.hpp>
+#include <hamon/iterator/ostream_iterator.hpp>
 #include <hamon/memory.hpp>
 #include <hamon/vector.hpp>
 #include <hamon/config.hpp>
-#include <iterator>	// ostream_iterator
 
 #define HAMON_SENTINEL_FOR_TEST(B, ...)	\
 	static_assert(B == hamon::sentinel_for<__VA_ARGS__>, "")
@@ -35,8 +35,8 @@ HAMON_SENTINEL_FOR_TEST(false, int*,                               hamon::vector
 HAMON_SENTINEL_FOR_TEST(true,  hamon::vector<int>::const_iterator, hamon::vector<int>::const_iterator);
 HAMON_SENTINEL_FOR_TEST(false, int*,                               hamon::istream_iterator<int>);
 HAMON_SENTINEL_FOR_TEST(true,  hamon::istream_iterator<int>,       hamon::istream_iterator<int>);
-HAMON_SENTINEL_FOR_TEST(false, int*,                               std::ostream_iterator<int>);
-HAMON_SENTINEL_FOR_TEST(false, std::ostream_iterator<int>,         std::ostream_iterator<int>);
+HAMON_SENTINEL_FOR_TEST(false, int*,                               hamon::ostream_iterator<int>);
+HAMON_SENTINEL_FOR_TEST(false, hamon::ostream_iterator<int>,       hamon::ostream_iterator<int>);
 
 HAMON_SENTINEL_FOR_TEST(false, int const, int*);
 HAMON_SENTINEL_FOR_TEST(false, float*,    int*);

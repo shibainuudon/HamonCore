@@ -11,6 +11,7 @@
 #include <hamon/cstddef.hpp>
 #include <hamon/istream/istream.hpp>
 #include <hamon/iterator.hpp>
+#include <hamon/iterator/ostream_iterator.hpp>
 #include <hamon/ostream/ostream.hpp>
 #include <hamon/sstream/istringstream.hpp>
 #include <hamon/sstream/ostringstream.hpp>
@@ -23,7 +24,6 @@
 #include <gtest/gtest.h>
 #include <fstream>	// ifstream, ofstream, fstream
 #include <istream>	// basic_istream, wistream, iostream
-#include <iterator>	// ostream_iterator
 #include "constexpr_test.hpp"
 #include "range_test_helper.hpp"
 
@@ -304,16 +304,14 @@ GTEST_TEST(RangesTest, IstreamViewTest)
 		EXPECT_EQ(buf[7], 8.8f);
 	}
 	
-#if 0	// TODO C++20以前だと、std::ostream_iteratorがweakly_incrementableでない
 	// [range.istream.overview]/3
 	// Example 1:
 	{
 		hamon::stringstream ss;
 		auto ints = hamon::istringstream {"0 1  2   3     4"};
-		hamon::ranges::copy(hamon::views::istream<int>(ints), std::ostream_iterator<int>{ss, "-"});
+		hamon::ranges::copy(hamon::views::istream<int>(ints), hamon::ostream_iterator<int>{ss, "-"});
 		EXPECT_EQ("0-1-2-3-4-", ss.str());
 	}
-#endif
 }
 
 }	// namespace istream_view_test
