@@ -9,14 +9,14 @@
 
 #include <hamon/locale/time_get.hpp>
 #include <hamon/cstddef/size_t.hpp>
-//#include <hamon/iterator/istreambuf_iterator.hpp>
+#include <hamon/iterator/istreambuf_iterator.hpp>
 #include <hamon/string.hpp>
 
 namespace hamon
 {
 
 // 28.3.4.6.3 Class template time_get_byname[locale.time.get.byname]
-template <typename charT, typename InputIterator = std::istreambuf_iterator<charT>>
+template <typename charT, typename InputIterator = hamon::istreambuf_iterator<charT>>
 class time_get_byname : public time_get<charT, InputIterator>
 {
 public:

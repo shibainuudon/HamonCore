@@ -9,14 +9,14 @@
 
 #include <hamon/locale/time_put.hpp>
 #include <hamon/cstddef/size_t.hpp>
-//#include <hamon/iterator/ostreambuf_iterator.hpp>
+#include <hamon/iterator/ostreambuf_iterator.hpp>
 #include <hamon/string.hpp>
 
 namespace hamon
 {
 
 // 28.3.4.6.5 Class template time_put_byname[locale.time.put.byname]
-template <typename charT, typename OutputIterator = std::ostreambuf_iterator<charT>>
+template <typename charT, typename OutputIterator = hamon::ostreambuf_iterator<charT>>
 class time_put_byname : public time_put<charT, OutputIterator>
 {
 public:

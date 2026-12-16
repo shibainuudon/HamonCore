@@ -7,7 +7,11 @@
  */
 
 #include <hamon/locale/locale.hpp>
-#include <hamon/type_traits.hpp>
+#include <hamon/stdexcept/runtime_error.hpp>
+#include <hamon/type_traits/is_constructible.hpp>
+#include <hamon/type_traits/is_nothrow_constructible.hpp>
+#include <hamon/type_traits/is_trivially_constructible.hpp>
+#include <hamon/type_traits/is_implicitly_constructible.hpp>
 #include <gtest/gtest.h>
 #include "constexpr_test.hpp"
 

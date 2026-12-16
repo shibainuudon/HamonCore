@@ -24,6 +24,7 @@
 #include <hamon/locale/time_put_byname.hpp>
 #include <hamon/locale/messages.hpp>
 #include <hamon/locale/messages_byname.hpp>
+#include <hamon/memory/addressof.hpp>
 #include <hamon/stdexcept/runtime_error.hpp>
 #include <hamon/vector.hpp>
 
@@ -126,8 +127,9 @@ struct locale::impl
 
 inline HAMON_CXX20_CONSTEXPR
 locale::locale() noexcept
-	: m_pimpl(new impl("C"))	// 標準ではグローバルロケールのコピーだが、"C"ロケールを構築するように変更
-{}
+	: locale("C")	// 標準ではグローバルロケールのコピーだが、"C"ロケールを構築するように変更
+{
+}
 
 inline HAMON_CXX20_CONSTEXPR
 locale::locale(locale const& other) noexcept
@@ -137,8 +139,10 @@ locale::locale(locale const& other) noexcept
 inline HAMON_CXX20_CONSTEXPR
 locale::locale(char const* std_name)
 	// [locale.cons]/2, 3
-	: m_pimpl(new impl(std_name))
-{}
+	: m_pimpl(new impl())
+{
+	m_pimpl->construct(std_name, all);
+}
 
 inline HAMON_CXX20_CONSTEXPR
 locale::locale(hamon::string const& std_name)
@@ -148,14 +152,38 @@ locale::locale(hamon::string const& std_name)
 
 inline HAMON_CXX20_CONSTEXPR
 locale::locale(locale const& other, char const* std_name, category cats)
-	: m_pimpl(new impl(*other.m_pimpl, std_name, cats))
-{}
+	: m_pimpl(new impl(*other.m_pimpl))
+{
+	// [locale.cons]/6
+	HAMON_ASSERT(impl::valid_category(cats));
+
+	// [locale.cons]/7
+	m_pimpl->construct(std_name, cats);
+}
 
 inline HAMON_CXX20_CONSTEXPR
 locale::locale(locale const& other, hamon::string const& std_name, category cats)
 	// [locale.cons]/10
 	: locale(other, std_name.c_str(), cats)
 {}
+
+template <typename Facet>
+inline HAMON_CXX20_CONSTEXPR
+locale::locale(locale const& other, Facet* f)
+	: m_pimpl(new impl(*other.m_pimpl))
+{
+}
+
+inline HAMON_CXX20_CONSTEXPR
+locale::locale(locale const& other, locale const& one, category cats)
+	: m_pimpl(new impl(*other.m_pimpl))
+{
+	// [locale.cons]/13
+	HAMON_ASSERT(impl::valid_category(cats));
+
+	// [locale.cons]/14
+	m_pimpl->construct(one, cats);
+}
 
 inline HAMON_CXX20_CONSTEXPR
 locale::~locale()
@@ -164,13 +192,31 @@ locale::~locale()
 inline HAMON_CXX20_CONSTEXPR
 locale const& locale::operator=(locale const& other) noexcept
 {
+	// [locale.cons]/16
 	m_pimpl = other.m_pimpl;
+
+	// [locale.cons]/17
 	return *this;
+}
+
+template <typename Facet>
+inline HAMON_CXX20_CONSTEXPR
+locale locale::combine(locale const& other) const
+{
+	// [locale.members]/3
+	if (!has_facet<Facet>(other))
+	{
+		hamon::detail::throw_runtime_error("locale::combine: missing facet");
+	}
+
+	// [locale.members]/1,2
+	return locale(*this, hamon::addressof(hamon::use_facet<Facet>(other)));
 }
 
 inline HAMON_CXX20_CONSTEXPR
 hamon::string locale::name() const
 {
+	// [locale.members]/5
 	return m_pimpl->m_name;
 }
 
@@ -178,7 +224,8 @@ inline HAMON_CXX20_CONSTEXPR
 bool locale::operator==(locale const& other) const
 {
 	// [locale.operators]/1
-	return (m_pimpl == other.m_pimpl) || (this->name() != "*" && this->name() == other.name());
+	return (m_pimpl == other.m_pimpl) ||
+		(this->name() != "*" && this->name() == other.name());
 }
 
 inline

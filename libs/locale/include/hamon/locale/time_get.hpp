@@ -11,13 +11,13 @@
 #include <hamon/locale/detail/locale_decl.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/ios/ios_base.hpp>
-//#include <hamon/iterator/istreambuf_iterator.hpp>
+#include <hamon/iterator/istreambuf_iterator.hpp>
 
 namespace hamon
 {
 
 // 28.3.4.6.2 Class template time_get[locale.time.get]
-template <typename charT, typename InputIterator = std::istreambuf_iterator<charT>>
+template <typename charT, typename InputIterator = hamon::istreambuf_iterator<charT>>
 class time_get : public locale::facet, public time_base
 {
 public:

@@ -10,14 +10,14 @@
 #include <hamon/locale/detail/locale_decl.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/ios/ios_base.hpp>
-//#include <hamon/iterator/istreambuf_iterator.hpp>
+#include <hamon/iterator/istreambuf_iterator.hpp>
 #include <hamon/string.hpp>
 
 namespace hamon
 {
 
 // 28.3.4.7.2 Class template money_get[locale.money.get]
-template <typename charT, typename InputIterator = std::istreambuf_iterator<charT>>
+template <typename charT, typename InputIterator = hamon::istreambuf_iterator<charT>>
 class money_get : public locale::facet
 {
 public:
