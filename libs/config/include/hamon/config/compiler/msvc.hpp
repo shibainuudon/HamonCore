@@ -1498,7 +1498,7 @@
 #if (_MSC_FULL_VER >= 195237029)
 #endif
 
-// Visual Studio 2026 Version: 18.13.(0-1)
+// Visual Studio 2026 Version: 18.13.(0-2)
 #if (_MSC_FULL_VER >= 195237032)
 #endif
 
