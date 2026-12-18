@@ -7,6 +7,7 @@
 #ifndef HAMON_LOCALE_DETAIL_LOCALE_DECL_HPP
 #define HAMON_LOCALE_DETAIL_LOCALE_DECL_HPP
 
+#include <hamon/locale/detail/facet_deleter.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/memory/shared_ptr.hpp>
 #include <hamon/string.hpp>
@@ -108,19 +109,51 @@ private:
 class locale::facet
 {
 protected:
-	explicit facet(hamon::size_t refs = 0);
-	virtual ~facet();
+	explicit HAMON_CXX20_CONSTEXPR
+	facet(hamon::size_t refs = 0)
+	{
+		(void)refs;
+	}
+
+	virtual HAMON_CXX20_CONSTEXPR
+	~facet()
+	{}
+
 	facet(facet const&) = delete;
 	void operator=(facet const&) = delete;
+
+	friend hamon::detail::facet_deleter;
 };
 
 // 28.3.3.1.2.3 Class locale​::​id[locale.id]
 class locale::id
 {
+private:
+	static const hamon::size_t invalid_id = static_cast<hamon::size_t>(-1);
 public:
-	id();
-	void operator=(id const&) = delete;
+	HAMON_CXX20_CONSTEXPR id() : m_value(invalid_id) {}
+	HAMON_CXX20_CONSTEXPR id(hamon::size_t v) : m_value(v) {}
+
 	id(id const&) = delete;
+	void operator=(id const&) = delete;
+
+	void initialize_value()
+	{
+		static hamon::size_t s_value = 0;
+		m_value = s_value++;
+	}
+
+	HAMON_CXX20_CONSTEXPR hamon::size_t value() const
+	{
+		if (m_value == invalid_id)
+		{
+			const_cast<id*>(this)->initialize_value();
+		}
+		return m_value;
+	}
+
+private:
+	hamon::size_t m_value;
 };
 
 }	// namespace hamon

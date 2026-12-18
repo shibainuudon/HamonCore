@@ -22,7 +22,10 @@ public:
 	using char_type = charT;
 	using string_type = hamon::basic_string<charT>;
 
-	explicit collate(hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	collate(hamon::size_t refs = 0)
+		: locale::facet(refs)
+	{}
 
 	int compare(charT const* low1, charT const* high1, charT const* low2, charT const* high2) const
 	{
@@ -42,15 +45,56 @@ public:
 		return do_hash(low, high);
 	}
 
+#if defined(HAMON_HAS_CXX20_CONSTEXPR)
+	static constexpr locale::id id{0};
+#else
 	static locale::id id;
+#endif
 
 protected:
-	~collate();
+	HAMON_CXX20_CONSTEXPR ~collate() override
+	{}
 
-	virtual int do_compare(charT const* low1, charT const* high1, charT const* low2, charT const* high2) const;
-	virtual string_type do_transform(charT const* low, charT const* high) const;
-	virtual long do_hash(charT const* low, charT const* high) const;
+	virtual int do_compare(charT const* low1, charT const* high1, charT const* low2, charT const* high2) const
+	{
+		for (; low2 != high2; ++low1, ++low2)
+		{
+			if (low1 == high1 || *low1 < *low2)
+			{
+				return -1;
+			}
+			if (*low2 < *low1)
+			{
+				return 1;
+			}
+		}
+		return low1 != high1;
+	}
+
+	virtual string_type do_transform(charT const* low, charT const* high) const
+	{
+		return string_type(low, high);
+	}
+
+	virtual long do_hash(charT const* low, charT const* high) const
+	{
+		hamon::size_t h = 0;
+		const hamon::size_t sr = sizeof(hamon::size_t) * 8 - 8;
+		const hamon::size_t mask = hamon::size_t(0xF) << (sr + 4);
+		for (const char_type* p = low; p != high; ++p)
+		{
+			h = (h << 4) + static_cast<hamon::size_t>(*p);
+			hamon::size_t g = h & mask;
+			h ^= g | (g >> sr);
+		}
+		return static_cast<long>(h);
+	}
 };
+
+#if !defined(HAMON_HAS_CXX20_CONSTEXPR)
+template <typename charT>
+locale::id collate<charT>::id{0};
+#endif
 
 }	// namespace hamon
 

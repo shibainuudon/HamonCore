@@ -8,6 +8,7 @@
 #define HAMON_LOCALE_DETAIL_LOCALE_IMPL_HPP
 
 #include <hamon/locale/detail/locale_decl.hpp>
+#include <hamon/locale/detail/facet_deleter.hpp>
 #include <hamon/locale/collate.hpp>
 #include <hamon/locale/collate_byname.hpp>
 #include <hamon/locale/ctype.hpp>
@@ -16,8 +17,12 @@
 #include <hamon/locale/codecvt_byname.hpp>
 #include <hamon/locale/moneypunct.hpp>
 #include <hamon/locale/moneypunct_byname.hpp>
+#include <hamon/locale/money_get.hpp>
+#include <hamon/locale/money_put.hpp>
 #include <hamon/locale/numpunct.hpp>
 #include <hamon/locale/numpunct_byname.hpp>
+#include <hamon/locale/num_get.hpp>
+#include <hamon/locale/num_put.hpp>
 #include <hamon/locale/time_get.hpp>
 #include <hamon/locale/time_get_byname.hpp>
 #include <hamon/locale/time_put.hpp>
@@ -25,6 +30,7 @@
 #include <hamon/locale/messages.hpp>
 #include <hamon/locale/messages_byname.hpp>
 #include <hamon/memory/addressof.hpp>
+#include <hamon/memory/shared_ptr.hpp>
 #include <hamon/stdexcept/runtime_error.hpp>
 #include <hamon/vector.hpp>
 
@@ -34,6 +40,21 @@ namespace hamon
 struct locale::impl
 {
 	HAMON_CXX20_CONSTEXPR
+	void install(locale::facet* f, locale::id const& i)
+	{
+		auto index = i.value();
+		(void)index;
+		m_facets.emplace_back(f, hamon::detail::facet_deleter{});
+	}
+
+	template <typename Facet>
+	HAMON_CXX20_CONSTEXPR
+	void install(Facet* f)
+	{
+		install(f, Facet::id);
+	}
+
+	HAMON_CXX20_CONSTEXPR
 	impl()
 	{}
 
@@ -42,6 +63,48 @@ struct locale::impl
 		: m_facets(other.m_facets)
 		, m_name(other.m_name)
 	{}
+
+	HAMON_CXX20_CONSTEXPR
+	void construct()
+	{
+		m_name = "C";
+
+		install(new hamon::collate<char>(1u));
+		install(new hamon::collate<wchar_t>(1u));
+
+		//install(new hamon::ctype<char>(nullptr, false, 1u));
+		//install(new hamon::ctype<wchar_t>(1u));
+		//install(new hamon::codecvt<char, char, mbstate_t>(1u));
+		//install(new hamon::codecvt<wchar_t, char, mbstate_t>(1u));
+		//install(new hamon::codecvt<char16_t, char, mbstate_t>(1u));
+		//install(new hamon::codecvt<char32_t, char, mbstate_t>(1u));
+		//install(new hamon::codecvt<char16_t, char8_t, mbstate_t>(1u));
+		//install(new hamon::codecvt<char32_t, char8_t, mbstate_t>(1u));
+
+		//install(new hamon::moneypunct<char, false>(1u));
+		//install(new hamon::moneypunct<char, true>(1u));
+		//install(new hamon::moneypunct<wchar_t, false>(1u));
+		//install(new hamon::moneypunct<wchar_t, true>(1u));
+		//install(new hamon::money_get<char>(1u));
+		//install(new hamon::money_get<wchar_t>(1u));
+		//install(new hamon::money_put<char>(1u));
+		//install(new hamon::money_put<wchar_t>(1u));
+
+		//install(new hamon::numpunct<char>(1u));
+		//install(new hamon::numpunct<wchar_t>(1u));
+		//install(new hamon::num_get<char>(1u));
+		//install(new hamon::num_get<wchar_t>(1u));
+		//install(new hamon::num_put<char>(1u));
+		//install(new hamon::num_put<wchar_t>(1u));
+
+		//install(new hamon::time_get<char>(1u));
+		//install(new hamon::time_get<wchar_t>(1u));
+		//install(new hamon::time_put<char>(1u));
+		//install(new hamon::time_put<wchar_t>(1u));
+
+		//install(new hamon::messages<char>(1u));
+		//install(new hamon::messages<wchar_t>(1u));
+	}
 
 	HAMON_CXX20_CONSTEXPR
 	void construct(char const* name, locale::category cats)
@@ -110,33 +173,8 @@ struct locale::impl
 		//}
 	}
 
-	HAMON_CXX20_CONSTEXPR
-	void construct(impl const& one, locale::category cats);
-
 	//HAMON_CXX20_CONSTEXPR
-	//impl(char const* name)
-	//{
-
-	//	m_name = name;
-	//}
-
-	//HAMON_CXX20_CONSTEXPR
-	//impl(impl const& other, char const* name, locale::category cats)
-	//	: m_facets(other.m_facets)
-	//{
-	//	if (name == nullptr)
-	//	{
-	//		hamon::detail::throw_runtime_error("locale constructed with null");
-	//	}
-
-	//	if (!(name[0] == 'C' && name[1] == '\0'))
-	//	{
-	//		hamon::detail::throw_runtime_error("locale constructed with other than \"C\"");
-	//	}
-
-	//	m_name = name;
-
-	//}
+	//void construct(impl const& one, locale::category cats);
 
 	HAMON_CXX20_CONSTEXPR
 	~impl()
@@ -154,8 +192,9 @@ struct locale::impl
 
 inline HAMON_CXX20_CONSTEXPR
 locale::locale() noexcept
-	: locale("C")	// 標準ではグローバルロケールのコピーだが、"C"ロケールを構築するように変更
+	: m_pimpl(new impl())
 {
+	m_pimpl->construct();	// 標準ではグローバルロケールのコピーだが、"C"ロケールを構築するように変更
 }
 
 inline HAMON_CXX20_CONSTEXPR
@@ -201,8 +240,8 @@ locale::locale(locale const& other, Facet* f)
 	// [locale.cons]/11
 	if (f)
 	{
-		m_pimpl = new impl(*other.m_pimpl);
-		m_pimpl->install(f, f->id);
+		m_pimpl.reset(new impl(*other.m_pimpl));
+		m_pimpl->install(f);
 	}
 	else
 	{
@@ -210,16 +249,16 @@ locale::locale(locale const& other, Facet* f)
 	}
 }
 
-inline HAMON_CXX20_CONSTEXPR
-locale::locale(locale const& other, locale const& one, category cats)
-	: m_pimpl(new impl(*other.m_pimpl))
-{
-	// [locale.cons]/13
-	HAMON_ASSERT(impl::valid_category(cats));
-
-	// [locale.cons]/14
-	m_pimpl->construct(*one.m_pimpl, cats);
-}
+//inline HAMON_CXX20_CONSTEXPR
+//locale::locale(locale const& other, locale const& one, category cats)
+//	: m_pimpl(new impl(*other.m_pimpl))
+//{
+//	// [locale.cons]/13
+//	HAMON_ASSERT(impl::valid_category(cats));
+//
+//	// [locale.cons]/14
+//	m_pimpl->construct(*one.m_pimpl, cats);
+//}
 
 inline HAMON_CXX20_CONSTEXPR
 locale::~locale()
