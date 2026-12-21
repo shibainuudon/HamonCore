@@ -8,6 +8,7 @@
 #define HAMON_LOCALE_DETAIL_LOCALE_DECL_HPP
 
 #include <hamon/locale/detail/facet_deleter.hpp>
+#include <hamon/locale/detail/facet_id.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/memory/shared_ptr.hpp>
 #include <hamon/string.hpp>
@@ -100,6 +101,14 @@ public:
 	static locale const& classic();
 
 private:
+	HAMON_CXX20_CONSTEXPR
+	bool has_facet(id const&) const;
+
+	template <typename Facet>
+	friend HAMON_CXX20_CONSTEXPR
+	bool has_facet(locale const& loc) noexcept;
+
+private:
 	struct impl;
 
 	hamon::shared_ptr<impl>	m_pimpl;
@@ -128,24 +137,22 @@ protected:
 // 28.3.3.1.2.3 Class locale​::​id[locale.id]
 class locale::id
 {
-private:
-	static const hamon::size_t invalid_id = static_cast<hamon::size_t>(-1);
 public:
-	HAMON_CXX20_CONSTEXPR id() : m_value(invalid_id) {}
-	HAMON_CXX20_CONSTEXPR id(hamon::size_t v) : m_value(v) {}
+	HAMON_CXX20_CONSTEXPR id() : m_value(static_cast<hamon::size_t>(detail::facet_id_enum::invalid)) {}
+	HAMON_CXX20_CONSTEXPR id(detail::facet_id_enum v) : m_value(static_cast<hamon::size_t>(v)) {}
 
 	id(id const&) = delete;
 	void operator=(id const&) = delete;
 
 	void initialize_value()
 	{
-		static hamon::size_t s_value = 0;
+		static hamon::size_t s_value = static_cast<hamon::size_t>(detail::facet_id_enum::dynamic_start);
 		m_value = s_value++;
 	}
 
 	HAMON_CXX20_CONSTEXPR hamon::size_t value() const
 	{
-		if (m_value == invalid_id)
+		if (m_value == static_cast<hamon::size_t>(detail::facet_id_enum::invalid))
 		{
 			const_cast<id*>(this)->initialize_value();
 		}

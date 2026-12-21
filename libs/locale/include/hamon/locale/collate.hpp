@@ -8,6 +8,7 @@
 #define HAMON_LOCALE_COLLATE_HPP
 
 #include <hamon/locale/detail/locale_decl.hpp>
+#include <hamon/locale/detail/facet_id.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/string.hpp>
 
@@ -46,7 +47,7 @@ public:
 	}
 
 #if defined(HAMON_HAS_CXX20_CONSTEXPR)
-	static constexpr locale::id id{0};
+	static constexpr locale::id id{detail::get_facet_id<collate<charT>>::value};
 #else
 	static locale::id id;
 #endif
@@ -93,8 +94,23 @@ protected:
 
 #if !defined(HAMON_HAS_CXX20_CONSTEXPR)
 template <typename charT>
-locale::id collate<charT>::id{0};
+locale::id collate<charT>::id{detail::get_facet_id<collate<charT>>::value};
 #endif
+
+namespace detail {
+
+template <>
+struct get_facet_id<collate<char>>
+{
+	static const facet_id_enum value = facet_id_enum::collate_char;
+};
+template <>
+struct get_facet_id<collate<wchar_t>>
+{
+	static const facet_id_enum value = facet_id_enum::collate_wchar_t;
+};
+
+}	// namespace detail
 
 }	// namespace hamon
 

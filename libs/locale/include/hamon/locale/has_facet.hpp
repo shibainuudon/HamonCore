@@ -14,7 +14,11 @@ namespace hamon
 
 // 28.3.3.2 locale globals[locale.global.templates]
 template <typename Facet>
-bool has_facet(locale const& loc) noexcept;
+HAMON_CXX20_CONSTEXPR
+bool has_facet(locale const& loc) noexcept
+{
+	return loc.has_facet(Facet::id);
+}
 
 }	// namespace hamon
 
