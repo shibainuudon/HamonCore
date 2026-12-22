@@ -9,6 +9,7 @@
 
 #include <hamon/locale/codecvt_base.hpp>
 #include <hamon/locale/detail/locale_decl.hpp>
+#include <hamon/locale/detail/facet_id.hpp>
 #include <hamon/cstddef/size_t.hpp>
 
 namespace hamon
@@ -23,8 +24,12 @@ public:
 	using extern_type = externT;
 	using state_type = stateT;
 
-	explicit codecvt(hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	codecvt(hamon::size_t refs = 0)
+		: locale::facet(refs)
+	{}
 
+#if 0
 	result out(
 		stateT& state,
 		internT const* from,
@@ -84,12 +89,20 @@ public:
 		// [locale.codecvt.members]/7
 		return do_max_length();
 	}
+#endif
 
+#if defined(HAMON_HAS_CXX20_CONSTEXPR)
+	static constexpr locale::id id{detail::get_facet_id<codecvt<internT, externT, stateT>>::value};
+#else
 	static locale::id id;
+#endif
 
 protected:
-	~codecvt();
+	HAMON_CXX20_CONSTEXPR
+	~codecvt() override
+	{}
 
+#if 0
 	virtual result do_out(
 		stateT& state,
 		internT const* from,
@@ -116,7 +129,43 @@ protected:
 	virtual bool do_always_noconv() const noexcept;
 	virtual int do_length(stateT&, externT const* from, externT const* end, hamon::size_t max) const;
 	virtual int do_max_length() const noexcept;
+#endif
 };
+
+namespace detail {
+
+template <>
+struct get_facet_id<codecvt<char, char, std::mbstate_t>>
+{
+	static const facet_id_enum value = facet_id_enum::codecvt_char_char;
+};
+template <>
+struct get_facet_id<codecvt<wchar_t, char, std::mbstate_t>>
+{
+	static const facet_id_enum value = facet_id_enum::codecvt_wchar_t_char;
+};
+template <>
+struct get_facet_id<codecvt<char16_t, char, std::mbstate_t>>
+{
+	static const facet_id_enum value = facet_id_enum::codecvt_char16_t_char;
+};
+template <>
+struct get_facet_id<codecvt<char32_t, char, std::mbstate_t>>
+{
+	static const facet_id_enum value = facet_id_enum::codecvt_char32_t_char;
+};
+template <>
+struct get_facet_id<codecvt<char16_t, char8_t, std::mbstate_t>>
+{
+	static const facet_id_enum value = facet_id_enum::codecvt_char16_t_char8_t;
+};
+template <>
+struct get_facet_id<codecvt<char32_t, char8_t, std::mbstate_t>>
+{
+	static const facet_id_enum value = facet_id_enum::codecvt_char32_t_char8_t;
+};
+
+}	// namespace detail
 
 }	// namespace hamon
 

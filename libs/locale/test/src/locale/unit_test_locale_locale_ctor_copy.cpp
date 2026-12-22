@@ -13,6 +13,7 @@
 #include <hamon/type_traits/is_implicitly_copy_constructible.hpp>
 #include <gtest/gtest.h>
 #include "constexpr_test.hpp"
+#include "locale_test.hpp"
 
 namespace hamon_locale_test
 {
@@ -32,6 +33,8 @@ inline HAMON_CXX20_CONSTEXPR bool test()
 	hamon::locale loc;
 	hamon::locale loc2 = loc;
 	VERIFY(loc == loc2);
+	VERIFY(has_facet_test(loc));
+	VERIFY(has_facet_test(loc2));
 	return true;
 }
 

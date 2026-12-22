@@ -10,6 +10,7 @@
 #include <hamon/locale/collate.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/string.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -21,11 +22,22 @@ class collate_byname : public collate<charT>
 public:
 	using string_type = hamon::basic_string<charT>;
 
-	explicit collate_byname(char const*, hamon::size_t refs = 0);
-	explicit collate_byname(hamon::string const&, hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	collate_byname(char const* name, hamon::size_t refs = 0)
+		: collate<charT>(refs)
+	{
+		(void)name;
+	}
+
+	explicit HAMON_CXX20_CONSTEXPR
+	collate_byname(hamon::string const& name, hamon::size_t refs = 0)
+		: collate_byname(name.c_str(), refs)
+	{}
 
 protected:
-	~collate_byname();
+	HAMON_CXX20_CONSTEXPR
+	~collate_byname() override
+	{}
 };
 
 }	// namespace hamon

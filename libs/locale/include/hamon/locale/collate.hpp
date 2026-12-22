@@ -53,7 +53,8 @@ public:
 #endif
 
 protected:
-	HAMON_CXX20_CONSTEXPR ~collate() override
+	HAMON_CXX20_CONSTEXPR
+	~collate() override
 	{}
 
 	virtual int do_compare(charT const* low1, charT const* high1, charT const* low2, charT const* high2) const

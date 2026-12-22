@@ -15,6 +15,7 @@
 #include <hamon/type_traits/is_implicitly_constructible.hpp>
 #include <gtest/gtest.h>
 #include "constexpr_test.hpp"
+#include "locale_test.hpp"
 
 namespace hamon_locale_test
 {
@@ -34,6 +35,7 @@ inline HAMON_CXX20_CONSTEXPR bool test()
 	hamon::string const name("C");
 	hamon::locale loc(name);
 	VERIFY(loc.name() == "C");
+	VERIFY(has_facet_test(loc));
 	return true;
 }
 

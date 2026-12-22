@@ -80,14 +80,14 @@ struct locale::impl
 		install(new hamon::collate<char>(1u));
 		install(new hamon::collate<wchar_t>(1u));
 
-		//install(new hamon::ctype<char>(nullptr, false, 1u));
-		//install(new hamon::ctype<wchar_t>(1u));
-		//install(new hamon::codecvt<char, char, mbstate_t>(1u));
-		//install(new hamon::codecvt<wchar_t, char, mbstate_t>(1u));
-		//install(new hamon::codecvt<char16_t, char, mbstate_t>(1u));
-		//install(new hamon::codecvt<char32_t, char, mbstate_t>(1u));
-		//install(new hamon::codecvt<char16_t, char8_t, mbstate_t>(1u));
-		//install(new hamon::codecvt<char32_t, char8_t, mbstate_t>(1u));
+		install(new hamon::ctype<char>(nullptr, false, 1u));
+		install(new hamon::ctype<wchar_t>(1u));
+		install(new hamon::codecvt<char, char, mbstate_t>(1u));
+		install(new hamon::codecvt<wchar_t, char, mbstate_t>(1u));
+		install(new hamon::codecvt<char16_t, char, mbstate_t>(1u));
+		install(new hamon::codecvt<char32_t, char, mbstate_t>(1u));
+		install(new hamon::codecvt<char16_t, char8_t, mbstate_t>(1u));
+		install(new hamon::codecvt<char32_t, char8_t, mbstate_t>(1u));
 
 		//install(new hamon::moneypunct<char, false>(1u));
 		//install(new hamon::moneypunct<char, true>(1u));
@@ -131,24 +131,24 @@ struct locale::impl
 
 		if (cats & locale::collate)
 		{
-			//install(new collate_byname<char>(name));
-			//install(new collate_byname<wchar_t>(name));
+			install(new collate_byname<char>(name));
+			install(new collate_byname<wchar_t>(name));
 		}
 
-		//if (cats & locale::ctype)
-		//{
-		//	install(new ctype_byname<char>(name));
-		//	install(new ctype_byname<wchar_t>(name));
+		if (cats & locale::ctype)
+		{
+			install(new ctype_byname<char>(name));
+			install(new ctype_byname<wchar_t>(name));
 
-		//	install(new codecvt_byname<char, char, mbstate_t>(name));
-		//	install(new codecvt_byname<wchar_t, char, mbstate_t>(name));
+			install(new codecvt_byname<char, char, mbstate_t>(name));
+			install(new codecvt_byname<wchar_t, char, mbstate_t>(name));
 
-		//	install(new codecvt_byname<char16_t, char, mbstate_t>(name));
-		//	install(new codecvt_byname<char32_t, char, mbstate_t>(name));
+			install(new codecvt_byname<char16_t, char, mbstate_t>(name));
+			install(new codecvt_byname<char32_t, char, mbstate_t>(name));
 
-		//	install(new codecvt_byname<char16_t, char8_t, mbstate_t>(name));
-		//	install(new codecvt_byname<char32_t, char8_t, mbstate_t>(name));
-		//}
+			install(new codecvt_byname<char16_t, char8_t, mbstate_t>(name));
+			install(new codecvt_byname<char32_t, char8_t, mbstate_t>(name));
+		}
 
 		//if (cats & locale::monetary)
 		//{

@@ -10,6 +10,7 @@
 #include <hamon/locale/codecvt.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/string.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -19,11 +20,22 @@ template <typename internT, typename externT, typename stateT>
 class codecvt_byname : public codecvt<internT, externT, stateT>
 {
 public:
-	explicit codecvt_byname(char const*, hamon::size_t refs = 0);
-	explicit codecvt_byname(hamon::string const&, hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	codecvt_byname(char const* name, hamon::size_t refs = 0)
+		: codecvt<internT, externT, stateT>(refs)
+	{
+		(void)name;
+	}
+
+	explicit HAMON_CXX20_CONSTEXPR
+	codecvt_byname(hamon::string const& name, hamon::size_t refs = 0)
+		: codecvt_byname(name.c_str(), refs)
+	{}
 
 protected:
-	~codecvt_byname();
+	HAMON_CXX20_CONSTEXPR
+	~codecvt_byname() override
+	{}
 };
 
 }	// namespace hamon
