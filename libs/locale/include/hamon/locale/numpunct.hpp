@@ -10,6 +10,7 @@
 #include <hamon/locale/detail/locale_decl.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/string.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -22,8 +23,12 @@ public:
 	using char_type = charT;
 	using string_type = hamon::basic_string<charT>;
 
-	explicit numpunct(hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	numpunct(hamon::size_t refs = 0)
+		: locale::facet(refs)
+	{}
 
+#if 0
 	char_type decimal_point() const
 	{
 		// [facet.numpunct.members]/1
@@ -53,17 +58,25 @@ public:
 		// [facet.numpunct.members]/4
 		return do_falsename();
 	}
+#endif
 
-	static locale::id id;
+	static constexpr locale::id id()
+	{
+		return locale::id::get_facet_id<numpunct>();
+	}
 
 protected:
-	~numpunct();                                                // virtual
+	HAMON_CXX20_CONSTEXPR
+	~numpunct() override
+	{}
 
+#if 0
 	virtual char_type     do_decimal_point() const;
 	virtual char_type     do_thousands_sep() const;
 	virtual hamon::string do_grouping()      const;
 	virtual string_type   do_truename()      const;               // for bool
 	virtual string_type   do_falsename()     const;               // for bool
+#endif
 };
 
 }	// namespace hamon

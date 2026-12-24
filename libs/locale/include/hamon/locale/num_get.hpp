@@ -11,6 +11,7 @@
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/ios/ios_base.hpp>
 #include <hamon/iterator/istreambuf_iterator.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -23,7 +24,10 @@ public:
 	using char_type = charT;
 	using iter_type = InputIterator;
 
-	explicit num_get(hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	num_get(hamon::size_t refs = 0)
+		: locale::facet(refs)
+	{}
 
 	iter_type get(iter_type in, iter_type end, hamon::ios_base& str, hamon::ios_base::iostate& err, bool& val) const
 	{
@@ -91,11 +95,17 @@ public:
 		return do_get(in, end, str, err, val);
 	}
 
-	static locale::id id;
+	static constexpr locale::id id()
+	{
+		return locale::id::get_facet_id<num_get>();
+	}
 
 protected:
-	~num_get();
+	HAMON_CXX20_CONSTEXPR
+	~num_get() override
+	{}
 
+#if 0
 	virtual iter_type do_get(iter_type, iter_type, hamon::ios_base&, hamon::ios_base::iostate& err, bool& v) const;
 	virtual iter_type do_get(iter_type, iter_type, hamon::ios_base&, hamon::ios_base::iostate& err, long& v) const;
 	virtual iter_type do_get(iter_type, iter_type, hamon::ios_base&, hamon::ios_base::iostate& err, long long& v) const;
@@ -107,6 +117,7 @@ protected:
 	virtual iter_type do_get(iter_type, iter_type, hamon::ios_base&, hamon::ios_base::iostate& err, double& v) const;
 	virtual iter_type do_get(iter_type, iter_type, hamon::ios_base&, hamon::ios_base::iostate& err, long double& v) const;
 	virtual iter_type do_get(iter_type, iter_type, hamon::ios_base&, hamon::ios_base::iostate& err, void*& v) const;
+#endif
 };
 
 }	// namespace hamon

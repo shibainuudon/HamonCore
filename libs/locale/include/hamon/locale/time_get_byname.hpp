@@ -11,6 +11,7 @@
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/iterator/istreambuf_iterator.hpp>
 #include <hamon/string.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -23,11 +24,22 @@ public:
 	using dateorder = time_base::dateorder;
 	using iter_type = InputIterator;
 
-	explicit time_get_byname(char const*, hamon::size_t refs = 0);
-	explicit time_get_byname(hamon::string const&, hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	time_get_byname(char const* name, hamon::size_t refs = 0)
+		: time_get<charT, InputIterator>(refs)
+	{
+		(void)name;
+	}
+
+	explicit HAMON_CXX20_CONSTEXPR
+	time_get_byname(hamon::string const& name, hamon::size_t refs = 0)
+		: time_get_byname(name.c_str(), refs)
+	{}
 
 protected:
-	~time_get_byname();
+	HAMON_CXX20_CONSTEXPR
+	~time_get_byname() override
+	{}
 };
 
 }	// namespace hamon

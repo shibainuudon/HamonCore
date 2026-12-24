@@ -11,6 +11,7 @@
 #include <hamon/locale/detail/locale_decl.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/string.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -23,8 +24,12 @@ public:
 	using char_type = charT;
 	using string_type = hamon::basic_string<charT>;
 
-	explicit messages(hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	messages(hamon::size_t refs = 0)
+		: locale::facet(refs)
+	{}
 
+#if 0
 	catalog open(hamon::string const& name, locale const& loc) const
 	{
 		// [locale.messages.members]/1
@@ -42,15 +47,23 @@ public:
 		// [locale.messages.members]/3
 		do_close(cat);
 	}
+#endif
 
-	static locale::id id;
+	static constexpr locale::id id()
+	{
+		return locale::id::get_facet_id<messages>();
+	}
 
 protected:
-	~messages();
+	HAMON_CXX20_CONSTEXPR
+	~messages() override
+	{}
 
+#if 0
 	virtual catalog do_open(hamon::string const&, locale const&) const;
 	virtual string_type do_get(catalog, int set, int msgid, string_type const& dfault) const;
 	virtual void do_close(catalog) const;
+#endif
 };
 
 }	// namespace hamon

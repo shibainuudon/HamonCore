@@ -11,6 +11,7 @@
 #include <hamon/locale/detail/locale_decl.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/string.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {

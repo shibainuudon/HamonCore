@@ -13,6 +13,7 @@
 #include <hamon/cctype/tolower.hpp>
 #include <hamon/cctype/toupper.hpp>
 #include <hamon/cstddef/size_t.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {

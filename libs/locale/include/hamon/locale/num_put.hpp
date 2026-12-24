@@ -11,6 +11,7 @@
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/ios/ios_base.hpp>
 #include <hamon/iterator/ostreambuf_iterator.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -23,7 +24,10 @@ public:
 	using char_type = charT;
 	using iter_type = OutputIterator;
 
-	explicit num_put(hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	num_put(hamon::size_t refs = 0)
+		: locale::facet(refs)
+	{}
 
 	iter_type put(iter_type out, hamon::ios_base& str, char_type fill, bool val) const
 	{
@@ -73,11 +77,17 @@ public:
 		return do_put(out, str, fill, val);
 	}
 
-	static locale::id id;
+	static constexpr locale::id id()
+	{
+		return locale::id::get_facet_id<num_put>();
+	}
 
 protected:
-	~num_put();
+	HAMON_CXX20_CONSTEXPR
+	~num_put() override
+	{}
 
+#if 0
 	virtual iter_type do_put(iter_type, hamon::ios_base&, char_type fill, bool v) const;
 	virtual iter_type do_put(iter_type, hamon::ios_base&, char_type fill, long v) const;
 	virtual iter_type do_put(iter_type, hamon::ios_base&, char_type fill, long long v) const;
@@ -86,6 +96,7 @@ protected:
 	virtual iter_type do_put(iter_type, hamon::ios_base&, char_type fill, double v) const;
 	virtual iter_type do_put(iter_type, hamon::ios_base&, char_type fill, long double v) const;
 	virtual iter_type do_put(iter_type, hamon::ios_base&, char_type fill, const void* v) const;
+#endif
 };
 
 }	// namespace hamon

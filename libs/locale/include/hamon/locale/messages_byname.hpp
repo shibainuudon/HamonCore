@@ -10,6 +10,7 @@
 #include <hamon/locale/messages.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/string.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -22,11 +23,22 @@ public:
 	using catalog = messages_base::catalog;
 	using string_type = hamon::basic_string<charT>;
 
-	explicit messages_byname(char const*, hamon::size_t refs = 0);
-	explicit messages_byname(hamon::string const&, hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	messages_byname(char const* name, hamon::size_t refs = 0)
+		: messages<charT>(refs)
+	{
+		(void)name;
+	}
+
+	explicit HAMON_CXX20_CONSTEXPR
+	messages_byname(hamon::string const& name, hamon::size_t refs = 0)
+		: messages_byname(name.c_str(), refs)
+	{}
 
 protected:
-	~messages_byname();
+	HAMON_CXX20_CONSTEXPR
+	~messages_byname() override
+	{}
 };
 
 }	// namespace hamon

@@ -12,6 +12,7 @@
 #include <hamon/ios/ios_base.hpp>
 #include <hamon/iterator/ostreambuf_iterator.hpp>
 #include <hamon/string.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {

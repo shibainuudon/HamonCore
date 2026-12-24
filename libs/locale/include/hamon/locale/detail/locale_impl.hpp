@@ -105,20 +105,20 @@ struct locale::impl
 		install(new hamon::money_put<char>(1u));
 		install(new hamon::money_put<wchar_t>(1u));
 
-		//install(new hamon::numpunct<char>(1u));
-		//install(new hamon::numpunct<wchar_t>(1u));
-		//install(new hamon::num_get<char>(1u));
-		//install(new hamon::num_get<wchar_t>(1u));
-		//install(new hamon::num_put<char>(1u));
-		//install(new hamon::num_put<wchar_t>(1u));
+		install(new hamon::numpunct<char>(1u));
+		install(new hamon::numpunct<wchar_t>(1u));
+		install(new hamon::num_get<char>(1u));
+		install(new hamon::num_get<wchar_t>(1u));
+		install(new hamon::num_put<char>(1u));
+		install(new hamon::num_put<wchar_t>(1u));
 
-		//install(new hamon::time_get<char>(1u));
-		//install(new hamon::time_get<wchar_t>(1u));
-		//install(new hamon::time_put<char>(1u));
-		//install(new hamon::time_put<wchar_t>(1u));
+		install(new hamon::time_get<char>(1u));
+		install(new hamon::time_get<wchar_t>(1u));
+		install(new hamon::time_put<char>(1u));
+		install(new hamon::time_put<wchar_t>(1u));
 
-		//install(new hamon::messages<char>(1u));
-		//install(new hamon::messages<wchar_t>(1u));
+		install(new hamon::messages<char>(1u));
+		install(new hamon::messages<wchar_t>(1u));
 	}
 
 	HAMON_CXX20_CONSTEXPR
@@ -138,63 +138,66 @@ struct locale::impl
 
 		if (cats & locale::collate)
 		{
-			install(new collate_byname<char>(name));
-			install(new collate_byname<wchar_t>(name));
+			install(new hamon::collate_byname<char>(name));
+			install(new hamon::collate_byname<wchar_t>(name));
 		}
 
 		if (cats & locale::ctype)
 		{
-			install(new ctype_byname<char>(name));
-			install(new ctype_byname<wchar_t>(name));
+			install(new hamon::ctype_byname<char>(name));
+			install(new hamon::ctype_byname<wchar_t>(name));
 
-			install(new codecvt_byname<char, char, mbstate_t>(name));
-			install(new codecvt_byname<wchar_t, char, mbstate_t>(name));
+			install(new hamon::codecvt_byname<char, char, mbstate_t>(name));
+			install(new hamon::codecvt_byname<wchar_t, char, mbstate_t>(name));
 #if defined(HAMON_HAS_CXX11_CHAR16_T)
-			install(new codecvt_byname<char16_t, char, mbstate_t>(name));
+			install(new hamon::codecvt_byname<char16_t, char, mbstate_t>(name));
 #endif
 #if defined(HAMON_HAS_CXX11_CHAR16_T) && defined(HAMON_HAS_CXX20_CHAR8_T)
-			install(new codecvt_byname<char16_t, char8_t, mbstate_t>(name));
+			install(new hamon::codecvt_byname<char16_t, char8_t, mbstate_t>(name));
 #endif
 #if defined(HAMON_HAS_CXX11_CHAR32_T)
-			install(new codecvt_byname<char32_t, char, mbstate_t>(name));
+			install(new hamon::codecvt_byname<char32_t, char, mbstate_t>(name));
 #endif
 #if defined(HAMON_HAS_CXX11_CHAR32_T) && defined(HAMON_HAS_CXX20_CHAR8_T)
-			install(new codecvt_byname<char32_t, char8_t, mbstate_t>(name));
+			install(new hamon::codecvt_byname<char32_t, char8_t, mbstate_t>(name));
 #endif
 		}
 
 		if (cats & locale::monetary)
 		{
-			install(new moneypunct_byname<char, false>(name));
-			install(new moneypunct_byname<char, true>(name));
-			install(new moneypunct_byname<wchar_t, false>(name));
-			install(new moneypunct_byname<wchar_t, true>(name));
+			install(new hamon::moneypunct_byname<char, false>(name));
+			install(new hamon::moneypunct_byname<char, true>(name));
+			install(new hamon::moneypunct_byname<wchar_t, false>(name));
+			install(new hamon::moneypunct_byname<wchar_t, true>(name));
 			install(new hamon::money_get<char>(1u));
 			install(new hamon::money_get<wchar_t>(1u));
 			install(new hamon::money_put<char>(1u));
 			install(new hamon::money_put<wchar_t>(1u));
 		}
 
-		//if (cats & locale::numeric)
-		//{
-		//	install(new numpunct_byname<char>(name));
-		//	install(new numpunct_byname<wchar_t>(name));
-		//}
+		if (cats & locale::numeric)
+		{
+			install(new hamon::numpunct_byname<char>(name));
+			install(new hamon::numpunct_byname<wchar_t>(name));
+			install(new hamon::num_get<char>(1u));
+			install(new hamon::num_get<wchar_t>(1u));
+			install(new hamon::num_put<char>(1u));
+			install(new hamon::num_put<wchar_t>(1u));
+		}
 
-		//if (cats & locale::time)
-		//{
-		//	install(new time_get_byname<char>(name));
-		//	install(new time_get_byname<wchar_t>(name));
+		if (cats & locale::time)
+		{
+			install(new hamon::time_get_byname<char>(name));
+			install(new hamon::time_get_byname<wchar_t>(name));
+			install(new hamon::time_put_byname<char>(name));
+			install(new hamon::time_put_byname<wchar_t>(name));
+		}
 
-		//	install(new time_put_byname<char>(name));
-		//	install(new time_put_byname<wchar_t>(name));
-		//}
-
-		//if (cats & locale::messages)
-		//{
-		//	install(new messages_byname<char>(name));
-		//	install(new messages_byname<wchar_t>(name));
-		//}
+		if (cats & locale::messages)
+		{
+			install(new hamon::messages_byname<char>(name));
+			install(new hamon::messages_byname<wchar_t>(name));
+		}
 	}
 
 	//HAMON_CXX20_CONSTEXPR
@@ -326,6 +329,14 @@ bool locale::operator==(locale const& other) const
 	return (m_pimpl == other.m_pimpl) ||
 		(this->name() != "*" && this->name() == other.name());
 }
+
+//template <typename charT, typename traits, typename Allocator>
+//inline HAMON_CXX20_CONSTEXPR
+//bool locale::operator()(
+//	hamon::basic_string<charT, traits, Allocator> const& s1,
+//	hamon::basic_string<charT, traits, Allocator> const& s2) const
+//{
+//}
 
 inline
 locale const& locale::classic()

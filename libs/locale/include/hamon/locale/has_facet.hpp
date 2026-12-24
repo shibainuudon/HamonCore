@@ -8,6 +8,7 @@
 #define HAMON_LOCALE_HAS_FACET_HPP
 
 #include <hamon/locale/locale.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {

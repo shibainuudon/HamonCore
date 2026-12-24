@@ -152,8 +152,8 @@ public:
 public:
 #if defined(HAMON_HAS_CXX17_GUARANTEED_COPY_ELISION)
 	id(id const&) = delete;
-#endif
 	void operator=(id const&) = delete;
+#endif
 
 	HAMON_CXX14_CONSTEXPR hamon::size_t value() const
 	{

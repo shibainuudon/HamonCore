@@ -10,6 +10,7 @@
 #include <hamon/locale/numpunct.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/string.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -23,11 +24,22 @@ public:
 	using char_type = charT;
 	using string_type = hamon::basic_string<charT>;
 
-	explicit numpunct_byname(char const*, hamon::size_t refs = 0);
-	explicit numpunct_byname(hamon::string const&, hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	numpunct_byname(char const* name, hamon::size_t refs = 0)
+		: numpunct<charT>(refs)
+	{
+		(void)name;
+	}
+
+	explicit HAMON_CXX20_CONSTEXPR
+	numpunct_byname(hamon::string const& name, hamon::size_t refs = 0)
+		: numpunct_byname(name.c_str(), refs)
+	{}
 
 protected:
-	~numpunct_byname();
+	HAMON_CXX20_CONSTEXPR
+	~numpunct_byname() override
+	{}
 };
 
 }	// namespace hamon

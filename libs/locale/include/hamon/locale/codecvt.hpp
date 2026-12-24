@@ -10,6 +10,7 @@
 #include <hamon/locale/codecvt_base.hpp>
 #include <hamon/locale/detail/locale_decl.hpp>
 #include <hamon/cstddef/size_t.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {

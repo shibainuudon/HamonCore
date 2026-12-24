@@ -12,6 +12,7 @@
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/ios/ios_base.hpp>
 #include <hamon/iterator/istreambuf_iterator.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -24,8 +25,12 @@ public:
 	using char_type = charT;
 	using iter_type = InputIterator;
 
-	explicit time_get(hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	time_get(hamon::size_t refs = 0)
+		: locale::facet(refs)
+	{}
 
+#if 0
 	dateorder date_order() const
 	{
 		// [locale.time.get.members]/1
@@ -63,12 +68,19 @@ public:
 	}
 
 	iter_type get(iter_type s, iter_type end, hamon::ios_base& f, hamon::ios_base::iostate& err, tm* t, char_type const* fmt, char_type const* fmtend) const;
+#endif
 
-	static locale::id id;
+	static constexpr locale::id id()
+	{
+		return locale::id::get_facet_id<time_get>();
+	}
 
 protected:
-	~time_get();
+	HAMON_CXX20_CONSTEXPR
+	~time_get() override
+	{}
 
+#if 0
 	virtual dateorder do_date_order() const;
 	virtual iter_type do_get_time(iter_type s, iter_type end, hamon::ios_base&, hamon::ios_base::iostate& err, tm* t) const;
 	virtual iter_type do_get_date(iter_type s, iter_type end, hamon::ios_base&, hamon::ios_base::iostate& err, tm* t) const;
@@ -76,6 +88,7 @@ protected:
 	virtual iter_type do_get_monthname(iter_type s, iter_type end, hamon::ios_base&, hamon::ios_base::iostate& err, tm* t) const;
 	virtual iter_type do_get_year(iter_type s, iter_type end, hamon::ios_base&, hamon::ios_base::iostate& err, tm* t) const;
 	virtual iter_type do_get(iter_type s, iter_type end, hamon::ios_base& f, hamon::ios_base::iostate& err, tm* t, char format, char modifier) const;
+#endif
 };
 
 }	// namespace hamon

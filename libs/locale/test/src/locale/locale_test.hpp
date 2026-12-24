@@ -31,14 +31,14 @@ bool has_facet_test_impl(hamon::locale const& loc)
 	VERIFY(hamon::has_facet<hamon::money_get<charT>>(loc));
 	VERIFY(hamon::has_facet<hamon::money_put<charT>>(loc));
 
-	//VERIFY(hamon::has_facet<hamon::numpunct<charT>>(loc));
-	//VERIFY(hamon::has_facet<hamon::num_get<charT>>(loc));
-	//VERIFY(hamon::has_facet<hamon::num_put<charT>>(loc));
+	VERIFY(hamon::has_facet<hamon::numpunct<charT>>(loc));
+	VERIFY(hamon::has_facet<hamon::num_get<charT>>(loc));
+	VERIFY(hamon::has_facet<hamon::num_put<charT>>(loc));
 
-	//VERIFY(hamon::has_facet<hamon::time_get<charT>>(loc));
-	//VERIFY(hamon::has_facet<hamon::time_put<charT>>(loc));
+	VERIFY(hamon::has_facet<hamon::time_get<charT>>(loc));
+	VERIFY(hamon::has_facet<hamon::time_put<charT>>(loc));
 
-	//VERIFY(hamon::has_facet<hamon::messages<charT>>(loc));
+	VERIFY(hamon::has_facet<hamon::messages<charT>>(loc));
 	return true;
 }
 
