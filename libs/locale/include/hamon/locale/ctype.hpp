@@ -9,7 +9,6 @@
 
 #include <hamon/locale/ctype_base.hpp>
 #include <hamon/locale/detail/locale_decl.hpp>
-#include <hamon/locale/detail/facet_id.hpp>
 #include <hamon/locale/detail/ctype_classic_table.hpp>
 #include <hamon/cctype/tolower.hpp>
 #include <hamon/cctype/toupper.hpp>
@@ -102,11 +101,10 @@ public:
 		return do_narrow(low, high, dfault, to);
 	}
 
-#if defined(HAMON_HAS_CXX20_CONSTEXPR)
-	static constexpr locale::id id{detail::get_facet_id<ctype<charT>>::value};
-#else
-	static locale::id id;
-#endif
+	static constexpr locale::id id()
+	{
+		return locale::id::get_facet_id<ctype>();
+	}
 
 protected:
 	HAMON_CXX20_CONSTEXPR
@@ -226,21 +224,6 @@ protected:
 	}
 };
 
-namespace detail {
-
-template <>
-struct get_facet_id<ctype<char>>
-{
-	static const facet_id_enum value = facet_id_enum::ctype_char;
-};
-template <>
-struct get_facet_id<ctype<wchar_t>>
-{
-	static const facet_id_enum value = facet_id_enum::ctype_wchar_t;
-};
-
-}	// namespace detail
-
 // 28.3.4.2.4 ctype<char> specialization[facet.ctype.special]
 template <>
 class ctype<char> : public locale::facet, public ctype_base
@@ -354,11 +337,10 @@ public:
 		return do_narrow(low, high, dfault, to);
 	}
 
-#if defined(HAMON_HAS_CXX20_CONSTEXPR)
-	static constexpr locale::id id{detail::get_facet_id<ctype<char>>::value};
-#else
-	static locale::id id;
-#endif
+	static constexpr locale::id id()
+	{
+		return locale::id::get_facet_id<ctype<char>>();
+	}
 
 	static const hamon::size_t table_size = 256;//implementation-defined;
 

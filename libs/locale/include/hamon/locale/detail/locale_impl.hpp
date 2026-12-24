@@ -9,7 +9,6 @@
 
 #include <hamon/locale/detail/locale_decl.hpp>
 #include <hamon/locale/detail/facet_deleter.hpp>
-#include <hamon/locale/detail/facet_id.hpp>
 #include <hamon/locale/collate.hpp>
 #include <hamon/locale/collate_byname.hpp>
 #include <hamon/locale/ctype.hpp>
@@ -59,7 +58,7 @@ struct locale::impl
 	HAMON_CXX20_CONSTEXPR
 	void install(Facet* f)
 	{
-		install(f, Facet::id);
+		install(f, Facet::id());
 	}
 
 	HAMON_CXX20_CONSTEXPR
@@ -84,19 +83,27 @@ struct locale::impl
 		install(new hamon::ctype<wchar_t>(1u));
 		install(new hamon::codecvt<char, char, mbstate_t>(1u));
 		install(new hamon::codecvt<wchar_t, char, mbstate_t>(1u));
+#if defined(HAMON_HAS_CXX11_CHAR16_T)
 		install(new hamon::codecvt<char16_t, char, mbstate_t>(1u));
-		install(new hamon::codecvt<char32_t, char, mbstate_t>(1u));
+#endif
+#if defined(HAMON_HAS_CXX11_CHAR16_T) && defined(HAMON_HAS_CXX20_CHAR8_T)
 		install(new hamon::codecvt<char16_t, char8_t, mbstate_t>(1u));
+#endif
+#if defined(HAMON_HAS_CXX11_CHAR32_T)
+		install(new hamon::codecvt<char32_t, char, mbstate_t>(1u));
+#endif
+#if defined(HAMON_HAS_CXX11_CHAR32_T) && defined(HAMON_HAS_CXX20_CHAR8_T)
 		install(new hamon::codecvt<char32_t, char8_t, mbstate_t>(1u));
+#endif
 
-		//install(new hamon::moneypunct<char, false>(1u));
-		//install(new hamon::moneypunct<char, true>(1u));
-		//install(new hamon::moneypunct<wchar_t, false>(1u));
-		//install(new hamon::moneypunct<wchar_t, true>(1u));
-		//install(new hamon::money_get<char>(1u));
-		//install(new hamon::money_get<wchar_t>(1u));
-		//install(new hamon::money_put<char>(1u));
-		//install(new hamon::money_put<wchar_t>(1u));
+		install(new hamon::moneypunct<char, false>(1u));
+		install(new hamon::moneypunct<char, true>(1u));
+		install(new hamon::moneypunct<wchar_t, false>(1u));
+		install(new hamon::moneypunct<wchar_t, true>(1u));
+		install(new hamon::money_get<char>(1u));
+		install(new hamon::money_get<wchar_t>(1u));
+		install(new hamon::money_put<char>(1u));
+		install(new hamon::money_put<wchar_t>(1u));
 
 		//install(new hamon::numpunct<char>(1u));
 		//install(new hamon::numpunct<wchar_t>(1u));
@@ -142,22 +149,31 @@ struct locale::impl
 
 			install(new codecvt_byname<char, char, mbstate_t>(name));
 			install(new codecvt_byname<wchar_t, char, mbstate_t>(name));
-
+#if defined(HAMON_HAS_CXX11_CHAR16_T)
 			install(new codecvt_byname<char16_t, char, mbstate_t>(name));
-			install(new codecvt_byname<char32_t, char, mbstate_t>(name));
-
+#endif
+#if defined(HAMON_HAS_CXX11_CHAR16_T) && defined(HAMON_HAS_CXX20_CHAR8_T)
 			install(new codecvt_byname<char16_t, char8_t, mbstate_t>(name));
+#endif
+#if defined(HAMON_HAS_CXX11_CHAR32_T)
+			install(new codecvt_byname<char32_t, char, mbstate_t>(name));
+#endif
+#if defined(HAMON_HAS_CXX11_CHAR32_T) && defined(HAMON_HAS_CXX20_CHAR8_T)
 			install(new codecvt_byname<char32_t, char8_t, mbstate_t>(name));
+#endif
 		}
 
-		//if (cats & locale::monetary)
-		//{
-		//	install(new moneypunct_byname<char, false>(name));
-		//	install(new moneypunct_byname<char, true>(name));
-
-		//	install(new moneypunct_byname<wchar_t, false>(name));
-		//	install(new moneypunct_byname<wchar_t, true>(name));
-		//}
+		if (cats & locale::monetary)
+		{
+			install(new moneypunct_byname<char, false>(name));
+			install(new moneypunct_byname<char, true>(name));
+			install(new moneypunct_byname<wchar_t, false>(name));
+			install(new moneypunct_byname<wchar_t, true>(name));
+			install(new hamon::money_get<char>(1u));
+			install(new hamon::money_get<wchar_t>(1u));
+			install(new hamon::money_put<char>(1u));
+			install(new hamon::money_put<wchar_t>(1u));
+		}
 
 		//if (cats & locale::numeric)
 		//{

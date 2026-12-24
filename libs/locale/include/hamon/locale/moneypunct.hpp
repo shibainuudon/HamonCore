@@ -23,8 +23,12 @@ public:
 	using char_type = charT;
 	using string_type = hamon::basic_string<charT>;
 
-	explicit moneypunct(hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	moneypunct(hamon::size_t refs = 0)
+		: locale::facet(refs)
+	{}
 
+#if 0
 	charT decimal_point() const
 	{
 		// [locale.moneypunct.members]/1
@@ -78,13 +82,21 @@ public:
 		// [locale.moneypunct.members]/1
 		return do_neg_format();
 	}
+#endif
 
-	static locale::id id;
+	static constexpr locale::id id()
+	{
+		return locale::id::get_facet_id<moneypunct>();
+	}
+
 	static const bool intl = International;
 
 protected:
-	~moneypunct();
+	HAMON_CXX20_CONSTEXPR
+	~moneypunct() override
+	{}
 
+#if 0
 	virtual charT         do_decimal_point() const;
 	virtual charT         do_thousands_sep() const;
 	virtual hamon::string do_grouping()      const;
@@ -94,6 +106,7 @@ protected:
 	virtual int           do_frac_digits()   const;
 	virtual pattern       do_pos_format()    const;
 	virtual pattern       do_neg_format()    const;
+#endif
 };
 
 }	// namespace hamon

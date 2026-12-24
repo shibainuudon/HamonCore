@@ -17,7 +17,7 @@ template <typename Facet>
 HAMON_CXX20_CONSTEXPR
 bool has_facet(locale const& loc) noexcept
 {
-	return loc.has_facet(Facet::id);
+	return loc.has_facet(Facet::id());
 }
 
 }	// namespace hamon

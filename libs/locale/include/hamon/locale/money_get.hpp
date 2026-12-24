@@ -25,7 +25,10 @@ public:
 	using iter_type = InputIterator;
 	using string_type = hamon::basic_string<charT>;
 
-	explicit money_get(hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	money_get(hamon::size_t refs = 0)
+		: locale::facet(refs)
+	{}
 
 	iter_type get(iter_type s, iter_type end, bool intl, hamon::ios_base& f, hamon::ios_base::iostate& err, long double& quant) const
 	{
@@ -39,13 +42,20 @@ public:
 		return do_get(s, end, intl, f, err, quant);
 	}
 
-	static locale::id id;
+	static constexpr locale::id id()
+	{
+		return locale::id::get_facet_id<money_get>();
+	}
 
 protected:
-	~money_get();
+	HAMON_CXX20_CONSTEXPR
+	~money_get() override
+	{}
 
+#if 0
 	virtual iter_type do_get(iter_type, iter_type, bool, hamon::ios_base&, hamon::ios_base::iostate& err, long double& units) const;
 	virtual iter_type do_get(iter_type, iter_type, bool, hamon::ios_base&, hamon::ios_base::iostate& err, string_type& digits) const;
+#endif
 };
 
 }	// namespace hamon

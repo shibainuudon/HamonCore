@@ -10,6 +10,7 @@
 #include <hamon/locale/moneypunct.hpp>
 #include <hamon/cstddef/size_t.hpp>
 #include <hamon/string.hpp>
+#include <hamon/config.hpp>
 
 namespace hamon
 {
@@ -22,11 +23,22 @@ public:
 	using pattern = money_base::pattern;
 	using string_type = hamon::basic_string<charT>;
 
-	explicit moneypunct_byname(char const*, hamon::size_t refs = 0);
-	explicit moneypunct_byname(hamon::string const&, hamon::size_t refs = 0);
+	explicit HAMON_CXX20_CONSTEXPR
+	moneypunct_byname(char const* name, hamon::size_t refs = 0)
+		: moneypunct<charT, Intl>(refs)
+	{
+		(void)name;
+	}
+
+	explicit HAMON_CXX20_CONSTEXPR
+	moneypunct_byname(hamon::string const& name, hamon::size_t refs = 0)
+		: moneypunct_byname(name.c_str(), refs)
+	{}
 
 protected:
-	~moneypunct_byname();
+	HAMON_CXX20_CONSTEXPR
+	~moneypunct_byname() override
+	{}
 };
 
 }	// namespace hamon
